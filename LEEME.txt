@@ -1,0 +1,11 @@
+El documento principal que hay que compilar se llama tesis.tex,
+en incluye el capitulado separado en archivos, un archivo por
+capítulo.
+
+Para compilar utilizando la base de datos de las referencias
+es necesario compilar 4 veces como sigue
+
+latex tesis.tex		--Para producir el archivo .aux
+bibtex tesis.tex	--Para producir el archivo .bbl
+latex tesis.tex		--Para encontrar la información en el archivo bbl
+latex tesis.tex		--Para colocar correctamente las referencias

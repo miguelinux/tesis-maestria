@@ -1,0 +1,300 @@
+\chapter{Álgebra Geométrica}
+
+El \emph{álgebra geométrica} también conocida como \emph{álgebra de Clifford}\footnote{William K. Clifford 1845-1879} 
+
+El álgebra de Clifford (o geométrica) tiene la propiedad de representar \emph{entidades de orden mayor} en forma simbilica compacta y acutuar en ellas de forma lineal. 
+
+\section{Introcucción al Álgebra de Clifford}
+
+\subsection{El producto Clifford de vectores en $\mathbb{R}^{2}$; el bivector}
+Seria útil tener una multiplicación de vectores que satisfasgan los mismos axioimas de multiplicación de los números reales - \emph{distributivo, asociativo y conmutavivo} - y que su norma se preserve en la multiplicación $ |\pe{ab}| = |\pe{a}||\pe{b}|$. Como esto es imposible en dimensiones $ n \geq 3 $, nos enfocaremos en la distribución y asociación y dejaremos la conmutatividad.
+
+Tomando dos vectores ortogonales $\esub{1}$ y $\esub{2}$ en el espacio vectorial $\mathbb{R}^{2}$. La magnitud de el vector $\pe{r}=x\esub{1}+y\esub{2}$  es  $|\pe{r}|=\sqrt{x^2 + y^2}$. Si el vector $\pe{r}$ es multiplicado por si mismo $\pe{rr}=\pe{r}^2$, resultaria igual al cuadrado de su magnitud.
+\begin{equation} \label{eq:defr2}
+\pe{r}^{2}=|\pe{r}|^{2}
+\end{equation}
+En forma de coordenadas, introduciremos el producto de vectores de tal forma que
+\begin{equation} \label{eq:defxeye}
+(x\esub{1} + y\esub{2})^{2}=x^2 + y^2
+\end{equation}
+Usando la regla distributiva sin asumir la conmutatividad obtenemos
+\begin{equation} \label{eq:expan_xeye}
+x^{2}\esub{1}^{2} + y^{2}\esub{2}^{2} + xy(\esub{1}\esub{2} + \esub{2}\esub{1}) = x^2 + y^2
+\end{equation}
+Esto se satisfase si los vectores ortogonales $\esub{1}$, $\esub{2}$ obedesen las reglas de multiplicación
+\begin{eqnarray} \label{eq:equive1e2}
+ \begin{tabular}{|c|}
+ \hline
+ $\esub{1}^{2}=\esub{2}^{2}=1$ \\
+ $\esub{1}\esub{2}=-\esub{2}\esub{1}$ \\
+ \hline
+ \end{tabular}
+  & \textnormal{que corresponde con} &
+ \begin{tabular}{|c|}
+ \hline
+ $|\esub{1}|=|\esub{2}|=1$ \\
+ $\esub{1} \perp \esub{2}$ \\
+ \hline
+ \end{tabular}
+\end{eqnarray}
+Usando la asociatividad para cálcular el cuadrado de $(\esub{1}\esub{2})^2=-\esub{1}^{2}\esub{2}^{2}=-1$. Como el cuadrado del producto $\esub{1}\esub{2}$ es negativo, se sigue que $\esub{1}\esub{2}$ no es un escalar ni un vector. El producto es una nueva clase de unidad llamado \textbf{bivector}, representando el area del plano orientado (ver fig. \ref{fig:planoOrientado}) del cuadrado con los lados $\esub{1}$ y $\esub{2}$. Escribiremos $\esub{12}=\esub{1}\esub{2}$.
+\begin{figure}[ht]
+	{\centering \includegraphics{imgs/planoOrientado.eps} \par}
+	\caption{Bivector; el plano orientado} \label{fig:planoOrientado}
+\end{figure}
+
+\subsection{Producto exterior = parte bivector del producto Clifford}
+
+Extrallendo las partes escalar\footnote{ El producto escalar también es conocido como \textbf{producto punto} ó \textbf{producto interior}} y bivector del producto Clifford, tenemos como producto de dos vecotres $\pe{a}=a_{1}\esub{1} + a_{2}\esub{2}$ y $\pe{b}=b_{1}\esub{1} + b_{2}\esub{2}$
+\begin{eqnarray} \label{eq:defProdEsc}
+&\pe{a} \cdot \pe{b} = a_{1}b_{1}+a_{2}b_{2}. & \textnormal{El producto escalar '\textbf{a} punto \textbf{b}',} \\
+&\pe{a} \wedge \pe{b} = (a_{1}b_{2}-a_{2}b_{1})\esub{12}. & \textnormal{El producto exterior '\textbf{a} wedge \textbf{b}',}
+\end{eqnarray}
+El bivector $\pe{a} \wedge \pe{b}$ representa el segmento del plano orientado del paralelogramo con lados $\pe{a}$ y $\pe{b}$. El área de este paralelogramo (ver fig. \ref{fig:areaParalelogramo}) es $|a_{1}b_{2}-a_{2}b_{1}|$, y tomaremos la magnitud del bivector $\pe{a} \wedge \pe{b}$ para que sea esta área $|\pe{a} \wedge \pe{b}|=|a_{1}b_{2}-a_{2}b_{1}|$.
+\begin{figure}[ht]
+	{\centering \includegraphics{imgs/areaParalelogramo.eps} \par}
+	\caption{Área de un paralelogramo} \label{fig:areaParalelogramo}
+\end{figure}
+
+El paralelogramo puede ser visto como una clase de producto geometrico de sus lados
+\begin{figure}[ht]
+	{\centering \includegraphics{imgs/sentidobiv.eps} \par}
+	\caption{Sentido del bivector} \label{fig:sentidobiv}
+\end{figure}
+El bivector $\pe{a} \wedge \pe{b}$ y $\pe{b} \wedge \pe{a}$ tienen la misma magnitud pero con sentidos de rotación opuestos (ver fig. \ref{fig:sentidobiv}). Esto puede ser expresado simplemente escribiendo
+\begin{equation} \label{eq:awb_bwa}
+\pe{a} \wedge \pe{b} = - \pe{b} \wedge \pe{a} 
+\end{equation}
+Notamos que el producto Clifford de dos vectores
+\begin{equation} \label{eq:expanab}
+(a_{1}\esub{1} + a_{2}\esub{2})(b_{1}\esub{1} + b_{2}\esub{2}) = a_{1}b_{1} + a_{2}b_{2} + (a_{1}b_{2}-a_{2}b_{1})\esub{12}
+\end{equation}
+es la suma de su parte escalar ($a_{1}b_{1} + a_{2}b_{2}$) y un bivector ($a_{1}b_{2}-a_{2}b_{1}$).
+
+El producto Clifford así como el producto exterior y producto interior (o escalar), puede ser llevado a mayores dimensiones (ejem.$\mathbb{R}^n$, donde $n \geq 2$).
+
+\section{Álgebra Geométrica}
+
+Un espacio vectorial \emph{n-dimensional} puede ser expandido usando las bases ortogonales de sus vectores $\{\esub{i}\}, i=1,\dots,n$. tal que $\esub{i}\esub{j}=\esub{ij}$. Esto nos lleva a una base que expande un espacio vectorial lineal que corresponde álgebra geometrica $\mathcal{G}_n$.
+\begin{equation} \label{eq:spanalgebra}
+1,\{\esub{i}\},\{\esub{i} \wedge \esub{j}\},\{\esub{i} \wedge \esub{j} \wedge \esub{k}\}, \cdots ,\ps{I} \equiv \esub{1} \wedge \esub{2} \wedge \cdots \wedge \esub{n}
+\end{equation}
+En general un álgebra geometrica $\mathcal{G}_{p,q,r}$ ($p,q,r, \in \mathbb{N}$) es un espacio lineal de dimención $2^n$, $n= p+q+r$, con un subespacio que llamaremos \emph{blades}, en donde \emph{p},\emph{q} y \emph{r} se entiende por el número de vectores base que cuadrean a +1, -1 y 0, respetivamente. La notación $\mathcal{G}_{p,q,r}$($\mathbb{R}^{p,q,r}$) es usada para determinar de que espacio vectorial probienen los elementos del álgebra.
+
+Siendo mas detallistas, sean $\esub{i}$ y $\esub{j}$ ($\esub{i},\esub{j} \in \mathbb{R}^{p,q,r}$) dos vectores de la base ortonormal de un espacio vectorial. Entonces el producto geométrico para estos vectores del álgebra geometrica $\mathcal{G}_{p,q,r}$ esta definida como
+\begin{equation} \label{eq:eijDef}
+\esub{i}\esub{j}:= \left\{
+\begin{tabular}{ll}
+$1 \in \mathbb{R}$ & para $i = j \in \{1, \dots, p\}$ \\
+$-1 \in \mathbb{R}$ & para $i = j \in \{p+1, \dots, p+q\}$ \\
+$0 \in \mathbb{R}$ & para $i = j \in \{p+q+1, \dots, n\}$ \\
+$\esub{ij}=\esub{i} \wedge \esub{j} = -\esub{j} \wedge \esub{i} $ & para $i \neq j$.
+\end{tabular}
+\right.
+\end{equation}
+
+El producto geometrico (o Clifford) de dos vectores se puede representar de la siguiete forma
+\begin{equation} \label{eq:abDef}
+\pe{ab}=\pe{a} \cdot \pe{b} + \pe{a} \wedge \pe{b}
+\end{equation}
+La regla conmutativa $\pe{a} \cdot \pe{b}=\pe{b} \cdot \pe{a}$ junto con la regla anticonmutativa $\pe{a} \wedge \pe{b} = - \pe{b} \wedge \pe{a} $ nos da la relación que hay entre $\pe{ab}$ y $\pe{ba}$. Asi
+\begin{equation} \label{eq:baDef}
+\pe{ba}=\pe{a} \cdot \pe{b} - \pe{a} \wedge \pe{b}
+\end{equation}
+Sumando y restando las ecuaciones (\ref{eq:abDef}) y (\ref{eq:baDef}), podemos definir 
+\begin{eqnarray}
+\pe{a} \cdot \pe{b}=\frac{1}{2}(\pe{ab} + \pe{ba}) \label{eq:defApB} \\
+\pe{a} \wedge \pe{b}=\frac{1}{2}(\pe{ab} - \pe{ba}) \label{eq:defAwB}
+\end{eqnarray}
+
+El producto exterior de un $\pe{r}$ vector puede definirse como la parte anti-simetrica del producto geometrico. Este es llamado \emph{r-blade} o \emph{blade de grado r}. Una combinación lineal de los \emph{r-blades} es llamado \emph{r-vector}. El conjunto de \emph{r-vectores} es un subespacio ${n \choose r}$-dimensional de $\mathcal{G}_n$, denotado por $\mathcal{G}_n^r$. Todo el espacio $\mathcal{G}_n$ esta dado por la suma de sus subespacios
+\begin{equation} \label{eq:sum_gn}
+\mathcal{G}_n = \sum_{i=0}^{n}\mathcal{G}_{n}^{i} 
+\end{equation}
+
+Un elemento generico de $\mathcal{G}_n$ es llamado \emph{multivector}. De acuerdo con (\ref{eq:sum_gn}), cada multivector \emph{M} puede ser escrito en su forma expandida como
+\begin{equation} \label{eq:sum_M}
+M = \sum_{i=0}^{n} \langle M \rangle_{i} 
+\end{equation}
+donde $\langle M \rangle_{i}$ denota la parte \emph{i-vector}.
+
+\subsection{Propiedades de los multivectores}
+
+Por la asociatividad y multi-linealidad, el producto exterior se extiende a cualquier numero finito de multivectores y a escalares, ingles -> whith the special proviso
+\begin{equation} \label{eq:lamdawM}
+\lambda \wedge M = M \wedge \lambda  = \lambda{}M, \textnormal{ para } \lambda \in \mathbb{R}, M \in \mathcal{G}_n
+\end{equation}
+
+El producto interior de un \emph{r-blade} $a_1 \wedge \cdots \wedge a_r$ con un \emph{s-blade} $b_1 \wedge \cdots \wedge b_s$ puede ser definida recursibamente por
+\begin{eqnarray} \label{eq:prodPun1}
+&&\hspace{-60pt}(a_1 \wedge \cdots \wedge a_r)\cdot(b_1 \wedge \cdots \wedge b_s) \nonumber \\
+&&= \left\{ \begin{tabular}{ll}
+$((a_1 \wedge \cdots \wedge a_r)\cdot b_1) \cdot (b_2 \wedge \cdots \wedge b_s)$ & si $r \geq s$ \\
+$(a_1 \wedge \cdots \wedge a_{r-1})\cdot(a_r \cdot (b_1 \wedge \cdots \wedge b_s))$ & si $r < s$
+\end{tabular}
+\right.
+\end{eqnarray}
+y
+\begin{eqnarray} \label{eq:prodPun2}
+&&\hspace{-60pt} (a_1 \wedge \cdots \wedge a_r)\cdot b_1 \nonumber \\
+&&= \sum_{i=1}^{r}(-1)^{r-i} a_1 \wedge \cdots \wedge a_{i-1} \wedge (a_i \cdot b_1) \wedge a_{i+1} \wedge \cdots \wedge a_{r} \\
+&&\hspace{-60pt} a_r \cdot (b_1 \wedge \cdots \wedge b_s) \nonumber \\
+&&= \sum_{i=1}^{s}(-1)^{i-1} b_1 \wedge \cdots \wedge b_{i-1} \wedge (a_r \cdot b_i) \wedge b_{i+1} \wedge \cdots \wedge b_{s} \\
+\end{eqnarray}
+Por bilinealidad, el producto interior es extendido hacia cualquiera dos multivectores, si
+\begin{equation} \label{eq:lamndapM}
+\lambda \cdot M = M \cdot \lambda  = 0, \textnormal{ para } \lambda \in \mathbb{R}, M \in \mathcal{G}_n
+\end{equation}
+Para cualquier blade \emph{A} y \emph{B} con grados \emph{r} y \emph{s} no ceros, tenemos
+\begin{eqnarray} \label{eq:ABrs}
+A \cdot B = \langle AB \rangle{}_{|r-s|} \\
+A \wedge B = \langle AB \rangle{}_{r+s}
+\end{eqnarray}
+
+El blade de mas alto grado es el \emph{n-blades} y es llamado \emph{pseudoescalar} ($\ps{I}=\esub{1} \wedge \esub{2} \wedge \dots \wedge \esub{n}$). Un álgebra geometrica se llama \emph{no dejenerada} si la maginitud del pseudoescalar unitario es diferente de cero. Los pseudoescalares son indexados de acuerdo al álgebra a la que pertenecen, por ejemplo $\ps{I_{E}} \in \mathcal{G}_{3}$, $\ps{I_{C}} \in \mathcal{G}_{4,1}$\footnote{Para abreviar la notación $\mathcal{G}_{3,0,0} \simeq \mathcal{G}_{3}$ y $\mathcal{G}_{4,1,0} \simeq \mathcal{G}_{4,1}$}.
+
+El \emph{dual} de un multivector \emph{M} en $\mathcal{G}_{n}$ es denotado por 
+\begin{equation} \label{eq:DefDual}
+M^{*}=M\ps{I_n^{-1}}
+\end{equation}
+donde $\ps{I_{n}^{-1}}$ difiere de $\ps{I_n}$ por lo menos por un signo. El \emph{dual} de un \emph{r-blade} es un \emph{(n-r)-blade}.
+
+La \emph{reversión} de un \emph{s-blade} $A=a_1 \wedge \dots \wedge a_s$ se denota como
+\begin{eqnarray} \label{eq:DefRevBalde}
+\widetilde{A}&=&(a_1 \wedge a_2 \wedge \dots \wedge a_{s-1} \wedge a_s)\hspace{2pt} \widetilde{ } \nonumber \\
+&=&a_s \wedge a_{s-1} \wedge \dots \wedge a_2\wedge a_1
+\end{eqnarray}
+y generalizando la \emph{reversión} para un multivector 
+\begin{equation} \label{eq:DefRevMul}
+\langle \widetilde{M} \rangle{}_i = (-1)^{\frac{i(i-1)}{2}} \langle M \rangle{}_i, \textnormal{ para } M \in \mathcal{G}_{n}, 0 \leq i \leq n.
+\end{equation}
+
+El \emph{producto conmutador} $A \times B$ es definido para cualquier multivector \emph{A} y \emph{B} por
+\begin{equation} \label{eq:DefConm}
+A \times B \equiv \frac{1}{2}(AB-BA)=-B \times A.
+\end{equation}
+
+
+\section{Álgebra Geométrica Conformal}
+
+\subsection{Espacio de Minkowski con Conformal}
+
+El plano de \emph{Minkowski} $\mathbb{R}^{1,1}$ tiene una base ortonormal \{$\esub{+}, \esub{\_}$\} que definidos con las propiedades
+\begin{equation} \label{eq:emmProp}
+\esub{+}^{2} = 1, \hspace{10pt} \esub{\_}^{2} = -1, \hspace{10pt} \esub{+} \cdot \esub{\_}  = 0.
+\end{equation}
+Una base \emph{nula} \{$\esub{0}, \esub{}$\} la introducimos como 
+\begin{equation} \label{eq:e0e}
+\esub{0}:= \frac{1}{2}(\esub{\_} - \esub{+}) \hspace{10pt} \textnormal{y} \hspace{10pt} \esub{}:= \esub{\_} + \esub{+} 
+\end{equation}
+Estos vectores pueden interpretarse como el origen $\esub{0}$ de nuestro sistema de coordenadas y un punto en el infinito $\esub{}$. Alternativamente, la base nula puede ser definida directamente en terminos de las siguientes propiedades
+\begin{equation} \label{eq:e0eProp}
+\esub{0}^{2} = \esub{}^{2} = 0, \hspace{10pt} \esub{} \cdot \esub{0} = -1
+\end{equation}
+Un pseudoescalar unitario $\ps{E}$ para $\mathbb{R}^{1,1}$ es definido por
+\begin{equation} \label{eq:defE}
+\ps{E}:= \esub{0} \wedge \esub{} = \esub{+} \wedge \esub{\_} = \esub{+}\esub{\_}
+\end{equation}
+donde tenemos las siguientes propiedades
+\begin{eqnarray} \label{eq:EProp}
+\ps{E}^{2}=1, & \ps{E}\esub{}=-\esub{}, & \esub{0}\ps{E}=\esub{0} \nonumber \\
+\esub{+}\ps{E}=\esub{\_}, & \esub{\_}\ps{E}=\esub{+}, & \esub{+}\esub{}=1+\ps{E} \\
+\esub{\_}\esub{}=-(1+\ps{E}), & \esub{} \wedge \esub{\_} = \ps{E}, & \esub{+} \cdot \esub{} = 1. \nonumber 
+\end{eqnarray}
+La base vectorial y lineas nulas de $\mathbb{R}^{1,1}$ son mostradas en la fig \ref{fig:minkowski}, donde el área sombreada representa el pseudoescalar unitario $\ps{E}$.
+\begin{figure}[ht]
+	{\centering \includegraphics{imgs/minkowski.eps} \par}
+	\caption{Vectores bases y lineas nulas del plano de Minkowski.} \label{fig:minkowski}
+\end{figure}
+
+\subsection{Definición del álgebra geométrica conformal}
+\begin{equation} \label{eq:IcDef}
+\ps{I_{c}}=\esub{+\_123}=\ps{EI_{E}}
+\end{equation}
+
+\begin{equation} \label{eq:xConfDef}
+\pc{x}=\pe{x}+\frac{1}{2}\pe{x}^2\esub{}+\esub{0}
+\end{equation}
+
+\begin{equation} \label{eq:einf}
+\frac{\pc{x}}{-\pc{x} \cdot \esub{0}}= \esub{}+2\left( \frac{\pe{x} + \esub{0}}{\pe{x}^2} \right) { \atop \overrightarrow{\pe{x}^2 \to \infty}} \esub{}
+\end{equation}
+
+\begin{equation} \label{eq:defapb}
+\pc{a} \cdot \pc{b}= -\frac{1}{2}(\pe{a}-\pe{b})^2
+\end{equation}
+
+\begin{equation} \label{eq:defa_b}
+(\pc{a} - \pc{b})^2 = -2\pc{a} \cdot \pc{b}= (\pe{a}-\pe{b})^2
+\end{equation}
+
+\begin{equation} \label{eq:defl2}
+(\esub{} \wedge \pc{a} \wedge \pc{b})^2 = (\pe{a}-\pe{b})^2
+\end{equation}
+
+\begin{equation} \label{eq:defa_p}
+(\pe{a}-\pe{p})^2=\rho^2
+\end{equation}
+
+\begin{equation} \label{eq:defxpp}
+\pc{x} \cdot \pc{p} = -\frac{1}{2}\rho^2
+\end{equation}
+
+\begin{equation} \label{eq:defxps}
+\pc{x} \cdot \pc{s}=0
+\end{equation}
+
+\begin{equation} \label{eq:defxpsDual}
+\pc{x} \wedge \pc{s}^{*}=0
+\end{equation}
+
+\begin{equation} \label{eq:defS}
+\pc{s}=\pc{p}-\frac{1}{2}\rho^{2}\esub{} = \pe{p}+\frac{1}{2}(\pe{x}^2 - \rho^2)\esub{}+\esub{0}
+\end{equation}
+
+\begin{eqnarray} \label{eq:propRho}
+\pc{s}^2 = \rho^2 > 0
+\esub{} \cdot \pc{s} =1
+\end{eqnarray}
+
+\begin{eqnarray} \label{eq:defRotor}
+\mathbf{R}=r_0 + r_1\esub{23} + r_2\esub{31} + r_3\esub{12} = a_c + a_s\pe{n} \\
+\widetilde{ \mathbf{R} }=r_0 - r_1\esub{23} - r_2\esub{31} - r_3\esub{12} = a_c - a_s\pe{n}
+\end{eqnarray}
+
+\begin{eqnarray} \label{eq:defRotor}
+\mathbf{R}&=&exp\left(-\frac{\theta}{2}\pe{n}\right) \nonumber \\
+&=&cos\left(\frac{\theta}{2}\right) - sen\left(\frac{\theta}{2}\right)\pe{n}
+\end{eqnarray}
+
+\begin{equation} \label{eq:rotax}
+\pc{x}' = \mathbf{R}\pc{x}\widetilde{\mathbf{R}}
+\end{equation}
+
+\begin{equation} \label{eq:rotax2}
+\pc{x}' = \mathbf{R}\pc{x}\widetilde{\mathbf{R}} = (\mathbf{R_{2}R_{1}})\pc{x}(\widetilde{\mathbf{R_1}}\widetilde{\mathbf{R_2}})
+\end{equation}
+
+\begin{equation} \label{eq:expM}
+exp(M)=\sum_{k=0}^{\infty}\frac{M^{k}}{k!}
+\end{equation}
+
+\begin{equation} \label{eq:defTrans}
+\mathbf{T}=exp\left(\frac{\esub{}\pe{t}}{2}\right) = (1 + \frac{\esub{}\pe{t}}{2})
+\end{equation}
+
+\begin{equation} \label{eq:transX}
+\pc{x}' = \mathbf{T}\pc{x}\widetilde{\mathbf{T}}
+\end{equation}
+
+%\begin{equation} \label{}
+%\end{equation}
+
+%\begin{equation} \label{}
+%\end{equation}
+
+%\begin{displaymath}
+%\end{displaymath}
+
+%conformal $\underline{\mathit{}}$
+

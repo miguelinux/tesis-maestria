@@ -1,0 +1,118 @@
+\documentclass[12pt, twoside, letterpaper]{book}
+
+\usepackage[latin1]{inputenc} %Para poder poner acentos y caracteres en español
+\usepackage[spanish]{babel} %Nombres de capítulos y figuras en español
+
+\usepackage{graphicx} %Para utilizar imágenes externas
+
+\usepackage{amssymb} %Símbolos matemáticos como la H de cuaterniones o la R de reales
+
+\usepackage{verbatim} %Se pueden agregar \begin{comment} - \end{comment}
+
+\usepackage{fancyhdr} %Para poner el estilo de página fancy - "rayitas"
+
+%\usepackage{makeidx} %Para hacer indeces de palabras
+
+\renewcommand{\baselinestretch}{1.2}	%Interlineado, las unidades son líneas
+\normalsize		%Cambio de cuerpo de la fuente base (tiny, large, Huge, etc.)
+
+%Aspecto del texto
+\setlength{\parindent}{1cm}	%Sangrado de los párrafos
+\setlength{\parskip}{2mm}	%Espaciado entre párrafos
+
+%Márgenes y tamaño del texto
+\textheight = 595pt %Largo de texto
+\textwidth = 410pt %Ancho del texto
+\marginparwidth=90pt %Margen Izquierdo
+
+%Ambientes Definidos
+\newtheorem{definicion}{Definición}[chapter] %Para incluir definiciones
+
+\newcommand{\pc}[1]{\underline{#1}}	% Punto Conformal
+\newcommand{\pe}[1]{\mathbf{#1}}	% Punto Euclidiano
+\newcommand{\ps}[1]{\mathtt{#1}} 	% Pseudo-escalar
+\newcommand{\esub}[1]{\mathsf{e_{#1}}} 	% Bases ei  i=0...n
+
+\author{Miguel Bernal Marín}
+\title{Mapas Tridimencionales para Navegación Robótica}
+\date{Septiembre de 2004}
+
+\pagestyle{empty}
+
+\begin{document}
+
+\maketitle
+
+\frontmatter %Capítulos no numerados
+
+%El formato de la página o estilo
+%El default es plain, pero también hay empty, headings
+%Paquetes como fancyhdr (fancy) pueden ser utilizados. Información en C:\Archivos de programa\TeXLive\texmf\doc\latex\fancyhdr\fancyhdr.pdf
+\pagestyle{fancy}
+\fancyhead{}
+\fancyhead[LE, RO]{\thepage} %\thepage es el número de página, \slshape es el número de capítulo o sección
+\fancyfoot{}
+
+\include{resumen}
+
+\include{agradecimientos}
+
+\tableofcontents %Índice o tabla de contenido
+
+\listoffigures %Listado de figuras
+
+\listoftables %Lista de Tablas
+
+\mainmatter %Empiezan capítulos numerados
+
+%El formato de la página o estilo
+%El default es plain, pero también hay empty, headings
+%Paquetes como fancyhdr (fancy) pueden ser utilizados. Información en C:\Archivos de programa\TeXLive\texmf\doc\latex\fancyhdr\fancyhdr.pdf
+\pagestyle{fancy}
+\fancyhead{}
+\fancyhead[LE, RO]{\thepage} %\thepage es el número de página, \slshape es el número de capítulo o sección
+\fancyhead[RE]{\slshape \leftmark} %\rightmark es el nombre de la sección \leftmark es el nombre del capítulo.
+\fancyhead[LO]{\slshape \rightmark}
+\fancyfoot{}
+
+\include{cap1}	%Introducción
+
+\include{cap2}	%Álgebra Geométrica
+
+\include{cap3}	%Navegación Robótica
+
+\include{cap4}	%Relocalización
+
+\include{cap5}	%CAPÍTULO 5
+
+\include{cap6}	%CAPÍTULO 6
+
+
+\backmatter %Termina la numeración principal y empiezan los últimos capítulos
+
+\appendix %Los apéndices se numeran independientemente
+
+\include{apendicea}
+
+\include{apendiceb}
+
+
+%La bibliografía se obtiene de la base de datos
+%Estilos:
+%	plain (sistema numérico, orden alfabético)
+%	unsrt (Sistema numérico, en el orden en que van apareciendo las citas) ------
+%	alpha (Sistema autor-fecha abreviado, orden alfabético)
+%	abbrv (Sistema autor-fecha abreviado, estilo bibliográfico alfabético abreviado)
+%	ieeepes (Bibliography Style file for articles according to IEEE instructions) Basado en unsrt
+	
+	%Para que aparezca en el índice hay que editar el archivo tesis.toc y compilar una sola vez
+	%Puede ser agregando la siguiente línea: \contentsline {chapter}{Bibliografía}{XX} donde XX
+	%es el número de la página en donde está la bibliografía
+
+%\bibliographystyle{ieeepes}
+\bibliographystyle{unsrt}
+\bibliography{referencias}
+
+
+\end{document}
+

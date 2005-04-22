@@ -1,8 +1,18 @@
 \chapter{Álgebra Geométrica}
 
-El \emph{álgebra geométrica} también conocida como \emph{álgebra de Clifford}\footnote{William K. Clifford 1845-1879} 
+Llamamos \emph{álgebra geométrica} a la interpretación geométrica de
+los elementos que partenecen a esta álgebra. También es conocida como
+\emph{álgebra de Clifford}\footnote{William K. Clifford 1845-1879}, en donde una
+serie de propiedades y operadores son añadidas al álgebra, para extender el
+sistema de números reales al calculo vectorial.  El álgebra geométrica es
+introducida por David Hestenes en la decada de 1960.
 
-El álgebra de Clifford (o geométrica) tiene la propiedad de representar \emph{entidades de orden mayor} en forma simbilica compacta y acutuar en ellas de forma lineal. 
+El álgebra de Clifford (o geométrica) tiene la propiedad de representar
+\emph{entidades de orden mayor} en forma simbilica compacta y acutuar en ellas
+de forma lineal. Una \emph{entidad de grado mayor} pude ser visto como un
+subespacio del espacio vectorial. Esto significa por ejemplo, que lineas y
+planos son llamados entidades de orden mayor, que son representadas como
+únicos elementos en el álgebra de Clifford.
 
 \section{Introcucción al Álgebra de Clifford}
 
@@ -111,6 +121,16 @@ El producto exterior de un $\pe{r}$ vector puede definirse como la parte anti-si
 \begin{equation} \label{eq:sum_gn}
 \mathcal{G}_n = \sum_{i=0}^{n}\mathcal{G}_{n}^{i} 
 \end{equation}
+esta suma también se puede reprecentar como una suma de la parte par e
+impar del álgebra $\mathcal{G}_n = \mathcal{G}_n^+ \bigoplus \mathcal{G}_n^-$
+donde
+\begin{eqnarray}
+\mathcal{G}_n^+ = \mathcal{G}_n^0 \bigoplus \mathcal{G}_n^2 \bigoplus \cdots
+\bigoplus \mathcal{G}_n^e && \textnormal{parte Par} \\
+\mathcal{G}_n^- = \mathcal{G}_n^1 \bigoplus \mathcal{G}_n^3 \bigoplus \cdots
+\bigoplus \mathcal{G}_n^o && \textnormal{parte Impar} 
+\end{eqnarray}
+donde $e \leq n$ es par y $o \leq n$ es impar.
 
 Un elemento generico de $\mathcal{G}_n$ es llamado \emph{multivector}. De acuerdo con (\ref{eq:sum_gn}), cada multivector \emph{M} puede ser escrito en su forma expandida como
 \begin{equation} \label{eq:sum_M}
@@ -120,7 +140,21 @@ donde $\langle M \rangle_{i}$ denota la parte \emph{i-vector}.
 
 \subsection{Propiedades de los multivectores}
 
-Por la asociatividad y multi-linealidad, el producto exterior se extiende a cualquier numero finito de multivectores y a escalares, ingles -> whith the special proviso
+Un elemento $M$ de $\mathcal{G}_n$ es \emph{invertible} si existe otro elemento
+$N$ de $\mathcal{G}_n$ tal que $MN=NM=1$. El elemento $N$, si esté existe, es
+único. Esté es llamado el \emph{inverso} de $M$, y es denotado por $M^{-1}$. Por
+ejemplo, un vector nulo\footnote{Un vector $\pe{a}$ es nulo si $\pe{a}^2=0$} de
+$\mathcal{G}_n$ no es invertible, pero cualquier
+vector no nulo $\pe{a}$ es invertible, con 
+\begin{equation} \label{eq:sum_M}
+\pe{a}^{-1}=\frac{1}{\pe{a}}=\frac{\pe{a}}{\pe{a}^2}
+\end{equation}
+Esta capacidad del álgebra geométrica para la división de vectores facilita
+mucho varios calculos.
+
+Por la asociatividad y multi-linealidad, el producto exterior se extiende a
+cualquier numero finito de multivectores y a escalares, con la siguiente 
+claúsula especial
 \begin{equation} \label{eq:lamdawM}
 \lambda \wedge M = M \wedge \lambda  = \lambda{}M, \textnormal{ para } \lambda \in \mathbb{R}, M \in \mathcal{G}_n
 \end{equation}
@@ -135,12 +169,53 @@ $(a_1 \wedge \cdots \wedge a_{r-1})\cdot(a_r \cdot (b_1 \wedge \cdots \wedge b_s
 \right.
 \end{eqnarray}
 y
-\begin{eqnarray} \label{eq:prodPun2}
+\begin{eqnarray} 
 &&\hspace{-60pt} (a_1 \wedge \cdots \wedge a_r)\cdot b_1 \nonumber \\
 &&= \sum_{i=1}^{r}(-1)^{r-i} a_1 \wedge \cdots \wedge a_{i-1} \wedge (a_i \cdot b_1) \wedge a_{i+1} \wedge \cdots \wedge a_{r} \\
 &&\hspace{-60pt} a_r \cdot (b_1 \wedge \cdots \wedge b_s) \nonumber \\
-&&= \sum_{i=1}^{s}(-1)^{i-1} b_1 \wedge \cdots \wedge b_{i-1} \wedge (a_r \cdot b_i) \wedge b_{i+1} \wedge \cdots \wedge b_{s} \\
+&&= \sum_{i=1}^{s}(-1)^{i-1} b_1 \wedge \cdots \wedge b_{i-1} \wedge (a_r \cdot b_i) \wedge b_{i+1} \wedge \cdots \wedge b_{s} 
+\label{eq:prodPun2}
 \end{eqnarray}
+Veamos un ejemplo del uso de (\ref{eq:prodPun1}) con (\ref{eq:prodPun2}). Sean $\pe{a}, \pe{b}, \pe{c}
+\in \mathcal{G}_n$ 1-vectores y $\pe{B}=\pe{b} \wedge \pe{c}$ un 2-vector. El
+producto interior de $\pe{a}$ con $\pe{B}$ esta dado por
+\begin{equation} \label{eq:a_dot_B}
+\pe{a} \cdot \pe{B} = \pe{a} \cdot (\pe{b} \wedge \pe{c}) = 
+(\pe{a} \cdot \pe{b})\pe{c} - (\pe{a} \cdot \pe{c})\pe{b} 
+\end{equation}
+Como $(\pe{a} \cdot \pe{b})$ y $(\pe{a} \cdot \pe{c})$ son escalares, podemos
+ver que el producto interior de un vector con un bivector resulta en un vector.
+Generalizando podemos mostrar que para $s \geq 1$
+\begin{eqnarray} \label{eq:x_dot_As}
+\pe{x} \cdot \pe{B}_{\langle s \rangle} & = & 
+\hspace{10pt}(\pe{x} \cdot \pe{b}_1)(\pe{b}_2 \wedge \pe{b}_3 \wedge \pe{b}_4 \wedge \ldots
+\wedge \pe{b}_s) \nonumber \\
+&& - (\pe{x} \cdot \pe{b}_2)(\pe{b}_1 \wedge \pe{b}_3 \wedge \pe{b}_4 \wedge
+\ldots \wedge \pe{b}_s) \nonumber \\
+&& + (\pe{x} \cdot \pe{b}_3)(\pe{b}_1 \wedge \pe{b}_2 \wedge \pe{b}_4 \wedge
+\ldots \wedge \pe{b}_s) \nonumber \\
+&& - \ldots \nonumber \\
+&=& \sum_{i=1}^s (-1)^{i-1}(\pe{x} \cdot \pe{b}_i)[\pe{B}_{\langle s \rangle}
+\backslash \pe{b}_i]
+\end{eqnarray}
+donde $[\pe{B}_{\langle s \rangle} \backslash \pe{b}_i]$ denota el blade $\pe{B}_{\langle
+s \rangle}$ sin el vector $\pe{b}_i$. Aquí el producto interior de un vector con
+un $s$-blade da como resultado un $(s-1)$-blade. Otro ejemplo de esta importante
+regla es
+\begin{equation} \label{eq:awb_dot_As}
+\pe{A}  \cdot \pe{B}_{\langle s \rangle} =
+(\pe{a}_1 \wedge \pe{a}_2) \cdot \pe{B}_{\langle s \rangle} =
+\pe{a}_1 \cdot (\pe{a}_2 \cdot \pe{B}_{\langle s \rangle}) 
+\end{equation}
+con $s \geq 2$. Donde $\pe{A}$ es un 2-bade, ($r=2$). Si aumentamos el valor de
+$r$ de tal forma que $r < s < n$ llegamos a
+\begin{equation} \label{eq:a_dot_b_dot_As}
+\pe{a}_1  \cdot \Bigg(\pe{a}_2 \cdot \Big( \ldots  \cdot (\pe{a}_r \cdot
+\pe{B}_{\langle s \rangle}) \Big)\Bigg)
+\end{equation}
+vemos que (\ref{eq:a_dot_b_dot_As}) es una representación del segundo caso de
+(\ref{eq:prodPun1}).
+
 Por bilinealidad, el producto interior es extendido hacia cualquiera dos multivectores, si
 \begin{equation} \label{eq:lamndapM}
 \lambda \cdot M = M \cdot \lambda  = 0, \textnormal{ para } \lambda \in \mathbb{R}, M \in \mathcal{G}_n
@@ -151,7 +226,7 @@ A \cdot B = \langle AB \rangle{}_{|r-s|} \\
 A \wedge B = \langle AB \rangle{}_{r+s}
 \end{eqnarray}
 
-El blade de mas alto grado es el \emph{n-blades} y es llamado \emph{pseudoescalar} ($\ps{I}=\esub{1} \wedge \esub{2} \wedge \dots \wedge \esub{n}$). Un álgebra geometrica se llama \emph{no dejenerada} si la maginitud del pseudoescalar unitario es diferente de cero. Los pseudoescalares son indexados de acuerdo al álgebra a la que pertenecen, por ejemplo $\ps{I_{E}} \in \mathcal{G}_{3}$, $\ps{I_{C}} \in \mathcal{G}_{4,1}$\footnote{Para abreviar la notación $\mathcal{G}_{3,0,0} \simeq \mathcal{G}_{3}$ y $\mathcal{G}_{4,1,0} \simeq \mathcal{G}_{4,1}$}.
+El blade de mas alto grado es el \emph{n-blade} y es llamado \emph{pseudoescalar} ($\ps{I}=\esub{1} \wedge \esub{2} \wedge \dots \wedge \esub{n}$). Un álgebra geometrica se llama \emph{no degenerada} si la maginitud del pseudoescalar unitario es diferente de cero. Los pseudoescalares son indexados de acuerdo al álgebra a la que pertenecen, por ejemplo $\ps{I_{E}} \in \mathcal{G}_{3}$, $\ps{I_{C}} \in \mathcal{G}_{4,1}$\footnote{Para abreviar la notación $\mathcal{G}_{3,0,0} \simeq \mathcal{G}_{3}$ y $\mathcal{G}_{4,1,0} \simeq \mathcal{G}_{4,1}$}.
 
 El \emph{dual} de un multivector \emph{M} en $\mathcal{G}_{n}$ es denotado por 
 \begin{equation} \label{eq:DefDual}
@@ -164,9 +239,15 @@ La \emph{reversión} de un \emph{s-blade} $A=a_1 \wedge \dots \wedge a_s$ se deno
 \widetilde{A}&=&(a_1 \wedge a_2 \wedge \dots \wedge a_{s-1} \wedge a_s)\hspace{2pt} \widetilde{ } \nonumber \\
 &=&a_s \wedge a_{s-1} \wedge \dots \wedge a_2\wedge a_1
 \end{eqnarray}
-y generalizando la \emph{reversión} para un multivector 
+y generalizando, la \emph{reversión} para un multivector 
 \begin{equation} \label{eq:DefRevMul}
 \langle \widetilde{M} \rangle{}_i = (-1)^{\frac{i(i-1)}{2}} \langle M \rangle{}_i, \textnormal{ para } M \in \mathcal{G}_{n}, 0 \leq i \leq n.
+\end{equation}
+
+La \emph{involución principal} de $\mathcal{G}_n$, también llamada \emph{
+involución de grado} es denotada por "$\widehat{\hspace{8pt}}$", y definida por
+\begin{equation} \label{eq:DefmainInv}
+\langle \widehat{M} \rangle{}_i = (-1)^i \langle M \rangle{}_i, \textnormal{ para } M \in \mathcal{G}_{n}, 0 \leq i \leq n.
 \end{equation}
 
 El \emph{producto conmutador} $A \times B$ es definido para cualquier multivector \emph{A} y \emph{B} por
@@ -177,7 +258,103 @@ A \times B \equiv \frac{1}{2}(AB-BA)=-B \times A.
 
 \section{Álgebra Geométrica Conformal}
 
-\subsection{Espacio de Minkowski con Conformal}
+Es necesario introducir un álgebra que envuelva a varias entidades geometricas
+(puntos, lineas, planos, esferas, circulos, etc.). El uso de la geometría
+conformal esta motivada por la introducción de proyecciones estereograficas.
+
+\subsection{Proyección estereografica}
+
+En pocas palabras, una proyeción estereografica es el medio para generar mapas
+planos de la tierra. En este caso, imaginemos a la tierra como una esfera
+transparente, intersectada en el ecuador con un plano. Ahora imaginemos que en
+el polo norte \textbf{n} hay un foco que ilumina atravez de la esfera. Cada
+punto de la esfera proyectara un punto en el papel y ahí es donde se divuja el
+mapa. La regla para la proyección estereografica tiene una clara descripción
+geometrica y es visualizada para el caso de 1D (ver fig.
+\ref{fig:estereografica1D}).
+\begin{figure}[ht]
+	{\centering \includegraphics{imgs/imagen.eps} \par}
+	\caption{Proyección estereografia en 1-D} \label{fig:estereografica1D}
+\end{figure}
+
+Antes de introducir formalmente algunos terminos del álgebra geométrica
+conformal, desarrollaremos los calculos basicos de las propiedades de
+la proyección estereografica. Por simplicidad usaremos el caso de 1-D
+($\mathcal{G}_1$), y trabajaremos en $\mathcal{G}_{2}$ con lo vectores bases
+$\{\esub{1}, \esub{+} \}$\footnote{ Llamamos $\esub{+}$ a esta base porque
+cuadrea a +1, ($\esub{+}^2=1$)}. La proyección la aremos con un circulo de radio
+$\rho = 1$.
+
+Sea $x$ un punto en $\esub{1}$ que lo podemos representar en $\mathcal{G}_{2}$
+como 
+\begin{equation} \label{eq:XenG11}
+\pe{x}= x\esub{1} + 0\esub{+}
+\end{equation}
+y $\pe{n}$ un punto en $\esub{+}$ ($\pe{n}= 0\esub{1} + 1\esub{+}$), que esta
+en el polo norte del cirulo unitario. La ecuación de la recta entre estos dos
+puntos es
+\begin{equation} \label{eq:LinenG11}
+f(a)= -\frac{1}{x}a+1
+\end{equation}
+y la ecuación del circulo unitario es
+\begin{equation} \label{eq:CirenG11}
+a^2 + f(a)^2 = 1
+\end{equation}
+nesecitamos encontrar la solución a este sitema de ecuaciones para saber en
+donde se interceptan las funciones, despejando el valor de $x$ de
+(\ref{eq:LinenG11}) obtenemos
+\begin{equation} \label{eq:LinenG11des}
+x= \frac{a}{1-f(a)}
+\end{equation}
+para encontrar el punto\footnote{Sustituyendo $f(a)=b$} $\pe{x'}= a\esub{1} +
+b\esub{+}$ es posible calcular
+de (\ref{eq:LinenG11des}) y (\ref{eq:CirenG11})
+\begin{eqnarray} 
+a & = & x(1-f(a))\label{eq:aG11des}\\
+a^2 & = & (1 + f(a))(1 - f(a)) \label{eq:a2G11des}
+\end{eqnarray}
+respectivamente. Esto nos lleva a
+\begin{eqnarray} 
+x^2(1-f(a))^2 &=& (1 + f(a))(1 - f(a)) \nonumber \\
+x^2(1-f(a)) &=& (1 + f(a)) \nonumber \\
+f(a) &=& \frac{x^2 -1}{x^2 +1} \label{eq:bG11des}
+\end{eqnarray}
+y sustituyendo (\ref{eq:bG11des}) en (\ref{eq:aG11des})
+\begin{equation} \label{eq:aG11val}
+a = x(1-f(a)) = \frac{2x}{x^2 + 1}
+\end{equation}
+con esto obtenmos el punto $\pe{x'}= a\esub{1} + b\esub{+}$ que queda
+como\footnote{El sistema tiene dos soluciones, uno el trivial, donde la linea es
+interceptada en el polo norte $\pe{n}$ y la otra en $\pe{x'}$ }
+\begin{eqnarray} 
+\pe{x'}&=& a \esub{1} + b \esub{+} \nonumber \\
+ &=&\frac{2x}{x^2 + 1} \esub{1} + \frac{x^2 -1}{x^2 +1} \esub{+} \label{eq:G2eq}
+\end{eqnarray}
+
+Usando coordenadas homogenias agregamos una tercera base
+\{$\esub{-}$\}\footnote{ Llamamos a esta base $\esub{-}$ porque cuadrea a -1,
+($\esub{-}^2=-1$)},
+trabajaremos ahora en esto en $\mathcal{G}_{2,1}$, y la ecuación (\ref{eq:G2eq})
+queda de la siguiente forma
+\begin{equation} 
+\pe{x''}=\frac{2x}{x^2 + 1} \esub{1} + \frac{x^2 -1}{x^2 +1} \esub{+} + \esub{-}
+\label{eq:G2eqhom}
+\end{equation}
+multiplicando (\ref{eq:G2eqhom}) por $\frac{x^2+1}{2}$ nos queda una
+representacion homogenia del punto sobre el circulo como
+\begin{equation} \label{eq:G21val}
+\pe{x'''}=x \esub{1}+ \frac{1}{2}(x^2 -1)\esub{+} + \frac{1}{2}(x^2 +1) \esub{-}
+\end{equation}
+haciendo una factorización de los $x^2$ nos queda
+\begin{equation} \label{eq:G21gral}
+\pe{x'''}=x \esub{1} + \frac{1}{2}(x^2)(\esub{-}+\esub{+}) +
+\frac{1}{2}(\esub{-} -\esub{+})
+\end{equation}
+veremos despues, como esta reprecentación (\ref{eq:G21gral}) nos es conveniente
+en el álgebra conformal. En la figura (\ref{fig:horosfera}) se muestra como queda este punto en
+este espacio.
+
+\subsection{Espacio de Minkowski}
 
 El plano de \emph{Minkowski} $\mathbb{R}^{1,1}$ tiene una base ortonormal \{$\esub{+}, \esub{\_}$\} que definidos con las propiedades
 \begin{equation} \label{eq:emmProp}
@@ -197,7 +374,8 @@ Un pseudoescalar unitario $\ps{E}$ para $\mathbb{R}^{1,1}$ es definido por
 \end{equation}
 donde tenemos las siguientes propiedades
 \begin{eqnarray} \label{eq:EProp}
-\ps{E}^{2}=1, & \ps{E}\esub{}=-\esub{}, & \esub{0}\ps{E}=\esub{0} \nonumber \\
+\ps{E}^{2}=1,\hspace{5pt}\widetilde{\ps{E}} = -\ps{E} \nonumber,
+& \ps{E}\esub{}=-\esub{}, & \esub{0}\ps{E}=\esub{0} \nonumber \\
 \esub{+}\ps{E}=\esub{\_}, & \esub{\_}\ps{E}=\esub{+}, & \esub{+}\esub{}=1+\ps{E} \\
 \esub{\_}\esub{}=-(1+\ps{E}), & \esub{} \wedge \esub{\_} = \ps{E}, & \esub{+} \cdot \esub{} = 1. \nonumber 
 \end{eqnarray}
@@ -208,54 +386,408 @@ La base vectorial y lineas nulas de $\mathbb{R}^{1,1}$ son mostradas en la fig \
 \end{figure}
 
 \subsection{Definición del álgebra geométrica conformal}
+
+\begin{figure}[t]
+	{\centering \includegraphics{imgs/imagen.eps} \par}
+	\caption{Visualización del modelo homogeneo para la proyección
+estereografica para el caso de 1D. Todos los puntos estereograficos proyectados
+viven en el cono, que es el \emph{cono nulo} del espacio de Minkowski. También
+se notan el Hiperplano $\mathbb{P}(\esub{},\esub{0})$ y la horosfera de el
+álgebra Conformal.} \label{fig:horosfera}
+\end{figure}
+
+El rol que juega el plano de Minkoswski de generar
+\emph{vectores nulos}, y expandir el espacio vectorial Euclidiano
+$\mathbb{R}^n$ a $\mathbb{R}^{n+1,1} = \mathbb{R}^n \bigoplus \mathbb{R}^{1,1}
+$, resulta en la algebra geometrica conformal  $\mathcal{G}_{n+1,1}$. El
+conjunto $\mathbb{N}^{n+1}$ de todos los vectores nulos en $\mathbb{R}^n$ es
+llamado \emph{cono nulo}, y los puntos generalizados homogenios de grado
+superior es llamado \emph{horosfera} (ver fig. \ref{fig:horosfera}).
+
+Un vector en este espacio puede ser representado como
+\begin{equation} \label{eq:defaPePe}
+\pc{a}= P_{\ps{E}}(\pc{a}) + P_{\ps{E}}^{\perp}(\pc{a})
+\end{equation}
+
+
+El espacio vectorial conformal derivado de $\mathbb{R}^3$ es denotado como 
+$\mathbb{R}^{4,1}$. Una base esta dada por $\{\esub{1}, \esub{2}, \esub{3},
+\esub{+}, \esub{-}\}$. El álgebra correspondiente $\mathcal{G}_{4,1}$ contiene
+$2^5 = 32$ elementos. El pseudoescalar unitario esta denotado como
 \begin{equation} \label{eq:IcDef}
 \ps{I_{c}}=\esub{+\_123}=\ps{EI_{E}}
 \end{equation}
 
+\subsubsection{Puntos}
+
+En esta álgebra los \emph{puntos} son considerados como elementos del llamado cono
+nulo, y que obedecen a las siguientes propiedades
+\begin{equation} \label{eq:propConfDef}
+\{ \pc{x} \in \mathcal{G}_{4,1} | \pc{x}^2 = 0, \pc{x} \cdot \esub{} = -1 \}
+\end{equation}
+Los puntos del cono nulo son relacionados con los puntos Euclidianos de
+$\mathbb{R}^3$ por medio de 
 \begin{equation} \label{eq:xConfDef}
 \pc{x}=\pe{x}+\frac{1}{2}\pe{x}^2\esub{}+\esub{0}
 \end{equation}
+dode $\pc{x} \in \mathcal{G}_{n+1,1}$ y $ \pe{x} \in \mathbb{R}^3$. Sustituyendo
+los valores de (\ref{eq:e0e}) en (\ref{eq:xConfDef}) tenemos
+\begin{eqnarray} \label{eq:xConfDespe}
+\pc{x} & = & \pe{x}+\frac{1}{2}\pe{x}^2\esub{}+\esub{0} \nonumber \\
+ & = & \pe{x}+\frac{1}{2}\pe{x}^2 (\esub{-} - \esub{+})+\frac{1}{2}(\esub{-} +
+ \esub{+})\nonumber \\
+ & = & \pe{x}+\frac{1}{2}(\pe{x}^2  - 1) \esub{+}+\frac{1}{2}(\pe{x}^2 + 1)
+ \esub{-}
+\end{eqnarray}
 
+Como podemos ver al desarrollar la ecuación (\ref{eq:xConfDespe}), vemos la
+relación que hay con las ecuaciones (\ref{eq:G21val}) y (\ref{eq:G21gral}). Esta
+es exactamente la representación homogenea de un punto proyectado
+estereograficamente sobre el circulo pero ahora en $\mathbb{R}^3$. Un punto es
+mas conpacto si es escrito usando \{$\esub{}, \esub{0}$\} en vez de \{$\esub{+},
+\esub{-}$\}.
+
+Poniendo $\pe{x}=0$ en (\ref{eq:xConfDef}) podemos ver que $\pc{x}=\esub{0}$ es
+el punto homogenio que corresponde al origen en $\mathbb{R}^n$. De
 \begin{equation} \label{eq:einf}
 \frac{\pc{x}}{-\pc{x} \cdot \esub{0}}= \esub{}+2\left( \frac{\pe{x} + \esub{0}}{\pe{x}^2} \right) { \atop \overrightarrow{\pe{x}^2 \to \infty}} \esub{}
 \end{equation}
+vemos que $\pe{x}$ tiende al infinito dando como resultado $\esub{}$, con esto
+podemos decir que $\esub{}$ representa el punto en el infinito.
 
-\begin{equation} \label{eq:defapb}
-\pc{a} \cdot \pc{b}= -\frac{1}{2}(\pe{a}-\pe{b})^2
+Usando (\ref{eq:xConfDef}) podemos expandir el producto geométrico de dos puntos
+$\pc{a}$ y $\pc{b}$ como
+\begin{equation} \label{eq:defab}
+\pc{a}\pc{b}=\pe{a}\pe{b} + ( \pe{a} - \pe{b} ) \esub{0} - \frac{1}{2} [ (
+\pe{a}^2 + \pe{b}^2) + ( \pe{b}\pe{a}^2 - \pe{a}\pe{b}^2 ) \esub{} + (\pe{b}^2
+- \pe{a}^2 ) \ps{E} ].
 \end{equation}
-
+La parte escalar de (\ref{eq:defab}) nos regresa
+\begin{equation} \label{eq:defapb}
+\pc{a} \cdot \pc{b}= -\frac{1}{2}(\pe{a}-\pe{b})^2 = -\frac{1}{2}(
+\pe{a}^2 + \pe{b}^2)
+\end{equation}
+Así, el producto interno de dos puntos homogeneos nos da directamente la
+distancia Euclidiana al cuadrado entre ellos. Como $\pc{a}^2=\pc{b}^2=0$,
+tenemos que
 \begin{equation} \label{eq:defa_b}
 (\pc{a} - \pc{b})^2 = -2\pc{a} \cdot \pc{b}= (\pe{a}-\pe{b})^2
 \end{equation}
 
-\begin{equation} \label{eq:defl2}
-(\esub{} \wedge \pc{a} \wedge \pc{b})^2 = (\pe{a}-\pe{b})^2
-\end{equation}
+\subsubsection{Par de Puntos}
 
+Tomando la parte bivector de (\ref{eq:defab}) nos queda una entidad llamada
+\emph{par de puntos} en su forma dual, la cual, en una sola entidad guarda la
+localización de 2 puntos pertenecientes al álgebra y esta definida como
+\begin{eqnarray} \label{eq:defPPDual}
+\pc{PP}^* &=&\pc{a} \wedge \pc{b} \nonumber \\
+&=&\pe{a} \wedge \pe{b} + ( \pe{a} - \pe{b} ) \wedge  \esub{0}
+- \frac{1}{2} [ ( \pe{b}\pe{a}^2 - \pe{a}\pe{b}^2 ) \wedge \esub{} + (\pe{b}^2
+- \pe{a}^2 ) \ps{E} ].
+\end{eqnarray}
+En su forma estandar, el par de puntos es la intersección de 3 esferas.
+
+\subsubsection{Esferas}
+
+La ecuación de la \emph{esfera} de radio $\rho$ con centro en el punto $\pe{p} \in
+\mathbb{R}^n$ puede ser expresada como
 \begin{equation} \label{eq:defa_p}
-(\pe{a}-\pe{p})^2=\rho^2
+(\pe{x}-\pe{p})^2=\rho^2
 \end{equation}
-
+Usando (\ref{eq:defapb}), podemos expresar (\ref{eq:defa_p}) como una ecuación
+equivalente en terminos de punots homogeneos:
 \begin{equation} \label{eq:defxpp}
-\pc{x} \cdot \pc{p} = -\frac{1}{2}\rho^2
+\pc{x} \cdot \pc{p} = -\frac{1}{2}(\pe{x}-\pe{p})^2 = -\frac{1}{2}\rho^2
 \end{equation}
+Usando la restricción $\pc{x} \cdot \esub{} = -1$ de (\ref{eq:propConfDef}),
+podemos simplificar (\ref{eq:defxpp}) a
+\begin{eqnarray} \label{eq:defxps}
+\pc{x} \cdot \pc{p} &=&  (\pc{x} \cdot \esub{})\frac{1}{2}\rho^2 \nonumber \\
+\pc{x} \cdot \pc{p} - (\pc{x} \cdot \esub{})\frac{1}{2}\rho^2 &=& 0 \nonumber \\
+\pc{x} \cdot (\pc{p} - \frac{1}{2}\rho^2 \esub{}) &=& 0 \nonumber \\
+\pc{x} \cdot \pc{s}&=&0
+\end{eqnarray}
+donde
+\begin{eqnarray} 
+\pc{s} &=& \pc{p}-\frac{1}{2}\rho^{2}\esub{} \nonumber \\ 
+&=&(\pe{p}+\frac{1}{2}\pe{p}^2\esub{}+\esub{0}) - \frac{1}{2}\rho^2\esub{}
+\nonumber \\
+&=&\pe{p}+\frac{1}{2}(\pe{p}^2 - \rho^2)\esub{}+\esub{0}
+\label{eq:defS}
+\end{eqnarray}
+La entidad $\pc{s}$ tiene las propiedades
+\begin{eqnarray} \label{eq:propRho}
+\pc{s}^2&=& \rho^2 > 0 \\
+\esub{} \cdot \pc{s} &=&-1
+\end{eqnarray}
+Con estas propiedades podemos recuperar la forma (\ref{eq:defS}) y el centro
+$\pc{p}$.
 
-\begin{equation} \label{eq:defxps}
-\pc{x} \cdot \pc{s}=0
+Alternativamente, una esfera pude ser representada en su forma dual de
+$\pc{s}^*=\pc{s}\ps{I}^{-1}$. La ventaja de la forma dual de la esfera es que
+puede ser calculada desde 4 puntos (en 3D) que esten en su superficie y pude ser
+escrita de la forma 
+\begin{equation} \label{eq:defsDual}
+\pc{s}^* = \pc{a} \wedge \pc{b} \wedge \pc{c} \wedge \pc{d}
 \end{equation}
-
+La ecuación (\ref{eq:defxps}) tiene su forma dual que es
 \begin{equation} \label{eq:defxpsDual}
 \pc{x} \wedge \pc{s}^{*}=0
 \end{equation}
+tanto (\ref{eq:defxps}) como (\ref{eq:defxpsDual}) representan a un punto que
+esta sobre la superficie de la esfera,
+otras propiedades de la esfera se verán mas adelante.
 
-\begin{equation} \label{eq:defS}
-\pc{s}=\pc{p}-\frac{1}{2}\rho^{2}\esub{} = \pe{p}+\frac{1}{2}(\pe{x}^2 - \rho^2)\esub{}+\esub{0}
+\subsubsection{Plano}
+
+Si reemplasamos uno de los puntos de (\ref{eq:defsDual}) por el punto en el
+infinito tenemos
+\begin{eqnarray} \label{eq:defPDual}
+\pc{P}^* &=& \esub{} \wedge \pc{a} \wedge \pc{b} \wedge \pc{c} \nonumber \\
+&=&\esub{} \wedge \pe{a} \wedge \pe{b} \wedge \pe{c} + \ps{E}(\pe{b} -\pe{a})
+\wedge (\pe{c} -\pe{a}) \nonumber \\
+&=&\esub{}\ps{I_E}d + \pe{N}\ps{E}
+\end{eqnarray}
+
+Geometricamente podemos interpretar esto como una esfera en su forma dual, ya
+que es un wedge de 4 puntos, pero uno de los puntos es el infinito, esto nos da
+una esfera con radio infinito que equivale a un \emph{plano}.  En (\ref{eq:defPDual})
+se representa la ecuación del plano pasando por los puntos $\pe{a}$, $\pe{b}$ y
+$\pe{c}$. Podemos reconoser a $d\ps{I_E}=\pe{a} \wedge \pe{b} \wedge \pe{c}$
+como el momento del plano con tangente $\pe{N}=(\pe{b} -\pe{a}) \wedge
+(\pe{c} -\pe{a})$, que es la representación de Hesse del plano con normal
+$\pe{N}$ y distancia $d$.
+
+\subsubsection{Circulo}
+
+Un \emph{circulo} $\pc{z}$ puede ser representado como la intersección de dos esferas
+$\pc{s_1}$ y $\pc{s_2}$. Esto significa que para cada punto $\pc{x} \in \pc{z}$
+
+\begin{equation} \label{eq:xenZyS}
+\pc{x} \in \pc{z} \iff \pc{x} \in \pc{s_1} \textnormal{ y } \pc{x}
+\in \pc{s_2} 
+\end{equation}
+Asumiendo que $\pc{s_1}$ y $\pc{s_2}$ son linearmente independientes, podemos
+escribir 
+\begin{eqnarray} \label{eq:xenZyS}
+\pc{x} \in \pc{z} &\iff& (\pc{x} \cdot \pc{s_1})\pc{s_2} - (\pc{x} \cdot
+\pc{s_2})\pc{s_1} = 0 \nonumber \\
+&\iff& \pc{x} \cdot (\pc{s_1} \wedge \pc{s_2}) = 0 \nonumber \\
+&\iff& \pc{x} \cdot \pc{z} = 0
+\end{eqnarray}
+donde $ \pc{z} (\pc{s_1} \wedge \pc{s_2})$ es la intersección de las esferas. La
+intersección con una tercera esfera nos regresa la entidad par de puntos.
+
+La forma dual del circulo (en 3D) puede ser expresado por tres puntos viviendo
+sobre él, como 
+\begin{equation} \label{eq:zDualDef}
+\pc{z}^* =  \pc{a} \wedge \pc{b} \wedge \pc{c}
+\in \pc{s_2} 
 \end{equation}
 
-\begin{eqnarray} \label{eq:propRho}
-\pc{s}^2 = \rho^2 > 0
-\esub{} \cdot \pc{s} =1
+\subsubsection{Linea}
+
+Las \emph{lineas}, así como el caso de los planos, se puden definir como un
+circulo que pasa por el punto en el infinito haciendo un circulo de radio
+infinito y su forma dual se define como
+\begin{eqnarray} \label{eq:deflDual}
+\pc{L}^* &=& \esub{} \wedge \pc{a} \wedge \pc{b} \nonumber \\
+ &=& \esub{} \wedge \pe{a} \wedge \pe{b} + (\pe{b} - \pe{a}) \wedge \ps{E}
+\nonumber \\
+ &=& \esub{} \pe{M}  + \pe{r} \ps{E} 
 \end{eqnarray}
+donde $\pe{M}=\pe{a} \wedge \pe{b}$ es un bivector representando
+el momento y $\pe{r} =\pe{b} - \pe{a}$ representa la dirección de la linea en
+coordenadas de Plücker.
+También se pude ver que esta linea pasa por los puntos $\pe{a}$ y $\pe{b}$.
+
+\subsection{Transformaciones Conformales}
+
+Una transformación de figuras geométricas se dice que es \emph{conformal} si
+preserva su \emph{forma}; esto es, si dicha figura preserva sus angulos y
+por lo tanto la forma de lineas rectas y circulos. Cualquier transformación
+conformal en $\mathbb{R}^n$ puede ser expresada como una composición de
+\emph{inversiones} en esferas y \emph{reflexiones} en hiperplanos. En general,
+una transformación conformal tiene la forma
+\begin{equation} \label{eq:versorDef}
+g(\pc{x})=G\pc{x}\widehat{G}^{-1}=\sigma\pc{x}^\prime
+\end{equation}
+donde $\pc{x} \in \mathbb{R}^{n+1,1}$, $G$ es un versor y $\sigma$ es un
+escalar. Como el cono nulo es invariante bajao $G$, (i.e.$(\pc{x}')^2 = \pc{x}^2
+= 0$), es conveniente aplicar un factor escalar $\sigma$ para asegurar $\pc{x}'
+\cdot \esub{} = \pc{x} \cdot \esub{} = -1$.
+
+Un \emph{versor} es cualquier multivector que puede expresarse como el producto
+geometrico de vectores invertibles. Los versores en $\mathcal{G}_n$ forman un
+grupo bajo el producto geometrico, llamado \emph{grupo de versores}. Los
+versores de magnitud unitaria forman un subgrupo, llamado \emph{grupo
+alfiler o perno} (pin group).
+
+Un \emph{versor par} es aquel que $\pe{V} = \widehat{\pe{V}}$ y 
+ es llamado \emph{spinor} (de giro) o
+\emph{rotor} si
+\begin{equation} \label{eq:versorDefPar}
+\pe{V}\widetilde{\pe{V}}=|\pe{V}|^2
+\end{equation}
+y un \emph{versor impar} es aquel que $\pe{V} = -\widehat{\pe{V}}$. 
+
+Veamos a continuación algunos de estos versores.
+
+\subsubsection{Inversiones}
+
+La forma general de una reflexión sobre un vector $\pc{s}=-\widehat{\pc{s}}$ es
+\begin{equation} \label{eq:defRefl}
+s(\pc{x})=-\pc{s}\pc{x}\pc{s}^{-1} = 
+\pc{x} - 2(\pc{s} \cdot \pc{x})\pc{s}^{-1}= \sigma\pc{x}',
+\end{equation}
+donde $\pc{sx} + \pc{xs} = 2(\pc{s} \cdot \pc{x})$ de 
+%la definición del producto Clifford entre dos vectores
+(\ref{eq:defApB}). Analizaremos ahora que pasa cuando $\pc{s}$
+representa una esfera y tiene la forma de (\ref{eq:defS}). Si $\pc{s}$
+representa una esfera unitaria centrada en el origen ($\rho = 1$ y $\pe{p}=0$),
+entonces $\pc{s}$ y $\pc{s}^{-1}$ se reduce a  $\esub{0} - \frac{1}{2}\esub{}$.
+Sustituyendo $-2(\pc{s} \cdot \pc{x}) = \pe{x}^2 - 1$ en (\ref{eq:defRefl})
+obtenemos
+\begin{equation} \label{eq:defRefl2}
+\sigma\pc{x}'=(\pe{x}+\frac{1}{2}\pe{x}^2\esub{}+\esub{0})+(\pe{x}^2-1)(\esub{0}
+- \frac{1}{2}\esub{})= \pe{x}^2(\pe{x}^{-1}+\frac{1}{2}\pe{x}^{-2}\esub{}+
+\esub{0}),
+\end{equation}
+el cual es el mapeo conformal de $\pe{x}^{-1}$, tomando como $\sigma =
+\pe{x}^2$.
+
+Veamos ahora como una esfera arbitraria invierte un punto, tomando de nuevo
+(\ref{eq:defS}) tenemos
+\begin{equation} \label{eq:defGralInv}
+\pc{s} \cdot \pc{x} = \pc{p} \cdot \pc{x} - \frac{1}{2}\rho^2 \esub{} \cdot
+\pc{x} = -\frac{1}{2}[(\pe{x}-\pe{p})^2-\rho^2]
+\end{equation}
+sustituyendo en (\ref{eq:defRefl}) y haciendo un poco de álgebra nos queda
+\begin{equation} \label{eq:defRefl3}
+\sigma\pc{x}'= \left( \frac{\pe{x}-\pe{p}}{\rho} \right)^2 [ g(\pe{x}) +
++\frac{1}{2}g^{2}(\pe{x})\esub{}+ \esub{0}),
+\end{equation}
+donde
+\begin{equation} \label{eq:defFunG}
+g(\pe{x})=\frac{\rho^2}{\pe{x}-\pe{p}}+ \pe{p}=
+\frac{\rho^2({\pe{x}-\pe{p}})}{(\pe{x}-\pe{p})^2}+ \pe{p}
+\end{equation}
+es una inversión en $\mathbb{R}^n$.
+
+\subsubsection{Reflexiones}
+
+Un hiperplano con normal unitaria $\pe{n}$ y una distancia $\delta$ (con signo) 
+del origen en $\mathbb{R}^n$ puede ser representada por el vector
+\begin{equation} \label{eq:DefReflex1}
+\pc{P}=\pc{s}=\pe{n}+\delta\esub{}
+\end{equation}
+Insertando $\pc{s} \cdot \pc{x} = \pe{n} \cdot \pe{x}$ en (\ref{eq:defRefl}), podemos
+encontrar que
+\begin{equation} \label{eq:Defg_xe}
+g(\pe{x})=\pe{n}\pe{x}\widehat{\pe{n}} + 2\delta\pe{n} =
+\pe{n}(\pe{x} - \delta\pe{n})\widehat{\pe{n}} +\delta\pe{n} 
+\end{equation}
+La expreción (\ref{eq:Defg_xe}) es equivalente a la reflexión
+$\pe{n}\pe{x}\widehat{\pe{n}}$ en el origen, transladada por $\delta$ a lo largo de la
+dirección de $\pe{n}$. Un punto $\pe{c}$ esta en el hiperplano cuando $\delta =
+\pe{n} \cdot \pe{c}$, en donde (\ref{eq:DefReflex1}) puede ser escrita
+\begin{equation} \label{eq:DefReflex2}
+\pc{P}=\pc{s}=\pe{n}+(\pe{n} \cdot \pe{c})\esub{}
+\end{equation}
+Via (\ref{eq:Defg_xe}), este vector representa la reflexión en el hiperplano
+atrabes del punto $\pe{c}$.
+
+\subsubsection{Translaciones}
+
+Una translación puede ser modelada como dos reflexiones sobre dos hiperplanos
+paralelos (ver fig. \ref{fig:defTranslation}). Asumiendo que los dos planos
+estan normalizados esto quiere decir que la magnitud de su normal sea igual a
+uno y que uno de ellos pasa por el origen (el valor de la distancia $\delta =
+0$). Entonces de (\ref{eq:DefReflex1}) podemos representar el operador de
+translación (llamado translador) como
+\begin{eqnarray} \label{eq:defTransRefl}
+\mathbf{T}=\pc{P}_{1}\pc{P}_{2}&=&(\pe{n}+\delta\esub{})(\pe{n}+0\esub{})
+\nonumber \\
+&=& 1 + \frac{1}{2}\pe{t}\esub{}
+\end{eqnarray}
+donde $\pe{t}=2\delta\pe{n}$ y $||\pe{n}||=1$. La distancia de translación es dos
+veces la separación entre los hiperplanos.
+\begin{figure}[ht]
+	{\centering \includegraphics{imgs/imagen.eps} \par}
+	\caption{La translación como una reflexión sobre dos planos parelolos}
+\label{fig:defTranslation}
+\end{figure}
+
+\subsubsection{Rotaciones}
+
+Usando (\ref{eq:DefReflex2}), las rotaciones puden ser modeladas por la
+compoción de dos reflexiones sobre dos
+hiperplanos intersectados en un punto $\pe{c}$ (vea fig. \ref{fig:defRotacion})
+como 
+\begin{equation} \label{eq:defRotorRefl}
+\mathbf{R} = (\pe{a} + \esub{}(\pe{a} \cdot \pe{c}))(\pe{b} +
+\esub{}(\pe{b} \cdot \pe{c}))
+=\pe{a}\pe{b} + \esub{}(\pe{c} \cdot (\pe{a} \wedge \pe{b}))
+\end{equation}
+donde $\pe{a}$ y $\pe{b}$ son las normales unitarias. Escribimos $R=\pe{ab}$ y
+$\pe{c} \cdot (\pe{a} \wedge \pe{b}) = \pe{c} \times R$, para simplificar
+notación.  Así se establece que el
+producto de dos reflexiones en cualquier punto es equivalente a una rotación
+sobre ese punto.
+
+\begin{figure}[ht]
+	{\centering \includegraphics{imgs/imagen.eps} \par}
+	\caption{La rotación como una refleción sobre dos planos intersectandose}
+\label{fig:defRotacion}
+\end{figure}
+
+\begin{table}[t]
+\center{ \begin{tabular}{|l|c|l|c|}
+\hline
+Tipo & $g(\pe{x})$ en $\mathbb{R}^n$ & Versor en $\mathcal{G}_{n+1,1}$ &
+$\sigma(x)$ \\
+\hline
+&&&\\ Inversión & $\frac{\rho^2}{\pe{x}-\pe{p}} + \pe{p}$ &
+$\pc{s} =\pe{p}-\frac{1}{2}\rho^2\esub{}$ & $\left( \frac{\pe{x}-\pe{p}}{\rho} \right)^2$\\
+&&&\\ Reflexión & $-\pe{nxn}+2\pe{x}\delta$ &
+$\pc{P}=\pe{n} + \delta\esub{}$ & 1 \\
+&&&\\ Translación & $\pe{x} - \pe{t}$ &
+$\mathbf{T}=1+\frac{1}{2}\pe{t}\esub{}$ & 1 \\
+&&&\\ Rotación & R$(\pe{x} - \pe{c})$R$^{-1}+\pe{c}$ &
+$\mathbf{R}=R + \esub{}(\pe{c} \times R)$ & 1 \\
+\hline \end{tabular} }
+\caption{Transformaciones conformales y sus versores representados}
+\end{table}
+
+\subsection{Movimientos rigidos: Rotores, Transladores y Motores}
+
+En esta sección hablaremos de los movimientos rigidos de las entidades en el
+álgebra conformal. Se ha mensionado
+anteriormente sobre las transformaciones conformales y su representación. Ahora
+veremos otra forma de representar algunos de esos versores.
+
+Los bivectores del algebra geometrica puden ser usados para representar
+rotaciones de entidades en el espacio de 3D. Un \emph{rotor} \textbf{R} es un elemento par
+del álgebra $\mathcal{G}_3$ que satisface $\pe{R}\widetilde{\pe{R}}=1$
+
+**********************************
+
+\begin{equation} \label{eq:defTrans}
+\mathbf{T}=exp\left(\frac{\esub{}\pe{t}}{2}\right) = (1 + \frac{\esub{}\pe{t}}{2})
+\end{equation}
+
+\begin{equation} \label{eq:transX}
+\pc{x}' = \mathbf{T}\pc{x}\widetilde{\mathbf{T}}
+\end{equation}
+
+************************
+
+Las rotaciones sobre el origen pueden ser escritas en forma exponencial como
+\begin{equation} \label{eq:DefRotorRefl2}
+\mathbf{R} = exp\left(-\frac{\theta}{2}\pe{N}\right) 
+\end{equation}
+donde $\pe{N}$ es un bivector unitario representando el eje de rotación y
+$\theta$ es el angulo de rotación.
 
 \begin{eqnarray} \label{eq:defRotor}
 \mathbf{R}=r_0 + r_1\esub{23} + r_2\esub{31} + r_3\esub{12} = a_c + a_s\pe{n} \\
@@ -279,13 +811,169 @@ La base vectorial y lineas nulas de $\mathbb{R}^{1,1}$ son mostradas en la fig \
 exp(M)=\sum_{k=0}^{\infty}\frac{M^{k}}{k!}
 \end{equation}
 
-\begin{equation} \label{eq:defTrans}
-\mathbf{T}=exp\left(\frac{\esub{}\pe{t}}{2}\right) = (1 + \frac{\esub{}\pe{t}}{2})
+\section{Propiedades de algunas entidades en Conformal}
+
+A continuación se presentan algunas de las propiedades de las entidades antes
+vistas. 
+
+\begin{table}[t]
+\begin{tabular}{|l|l@{ }c|l@{ }c|}
+\hline
+Entidad & Representación & Grado & Representación Dual & Grado \\
+\hline
+Esfera & $\pc{s}=\pe{p}+\frac{1}{2}(\pe{p}^2 - \rho^{2})\esub{} + \esub{0} $ &
+1 & $\pc{s}^* = \pc{a} \wedge \pc{b} \wedge \pc{c} \wedge \pc{d}$ & 4 \\
+
+Punto & $\pc{x}=\pe{x}+\frac{1}{2}\pe{x}^{2}\esub{} + \esub{0}$ &
+1 & $\pc{x}^* = (-\ps{E}\pe{x} - \frac{1}{2}\pe{x}^2\esub{} + \esub{0})\ps{I_{E}} $ & 4 \\
+
+Plano & $ \pc{P} = \pe{N}\ps{I_E} - d\esub{}$ & 
+1 & $\pc{P}^* = \esub{} \wedge \pc{a} \wedge \pc{b} \wedge \pc{c}$ & 4 \\
+& \hspace{1cm}$ \pe{N} = (\pe{a} - \pe{b}) \wedge (\pe{a} - \pe{c}) $ & & &\\
+& \hspace{1cm}$ d = (\pe{a} \wedge \pe{b} \wedge \pe{c})\ps{I_E}$ & & & \\ 
+
+Linea & $\pc{L} =\pc{P_1} \wedge \pc{P_2}$ &
+2 & $\pc{L}^* = \esub{} \wedge \pc{a} \wedge \pc{b} $ & 3 \\
+&  \hspace{12pt}$ = \pe{r}\ps{I_E} + \esub{}\pe{M}\ps{I_E} $ & & & \\ 
+&  \hspace{1cm}$ \pe{r} = \pe{a} - \pe{b} $ & & & \\ 
+&  \hspace{1cm}$ \pe{M} = \pe{a} \wedge \pe{b} $ & & & \\ 
+
+Circulo & $ \pc{z} = \pc{s_1} \wedge \pc{s_1}$ &
+2 & $\pc{z}^* = \pc{a} \wedge \pc{b} \wedge \pc{c}$ & 3 \\
+&  \hspace{1cm}$ \pc{P_z}= \pc{z} \cdot \esub{}, \pc{L_z}^* = \pc{z} \wedge \esub{} $  & & & \\ 
+&  \hspace{1cm}$ \pc{p_z}= \pc{P_z} \vee \pc{L_z}, \rho = \frac{\pc{z}^2}{(\esub{} \wedge \pc{z})^2} $  & & & \\ 
+
+Par de Puntos & $ \pc{PP} = \pc{s_1} \wedge \pc{s_2} \wedge \pc{s_3} $ &
+3 & $ \pc{PP}^* = \pc{a} \wedge \pc{b}, \pc{X}^* = \esub{} \wedge \pc{x}$ & 2 \\
+\hline
+\end{tabular}
+\caption{Representación de las entidades y sus duales en Conformal}
+\end{table}
+
+\subsection{Propiedades del punto}
+
+Normalización del punto
+
+\begin{equation} \label{eq:pNorm}
+\pc{x} =  \frac{\pc{x}}{-\esub{} \cdot \pc{x}}
 \end{equation}
 
-\begin{equation} \label{eq:transX}
-\pc{x}' = \mathbf{T}\pc{x}\widetilde{\mathbf{T}}
+La representación proyectiva para el punto de (\ref{eq:xConfDef}) es
+\begin{equation} \label{eq:xConfProyDef}
+\esub{} \wedge \pc{x} =  \frac{\esub{} \wedge \pc{x}}{-\esub{} \cdot \pc{x}} =
+\esub{}\pe{x} + \esub{} \wedge \esub{0}
 \end{equation}
+Notemos que $\esub{} \wedge \pe{x} = \esub{}\pe{x} = -\pe{x}\esub{}$ porque
+$\esub{} \cdot \pe{x}=0$. Utilizando (\ref{eq:EProp}) tenemos
+\begin{equation} \label{eq:xConfProyDef2}
+(\esub{} \wedge \pc{x})\ps{E} =  1 + \pe{x}
+\end{equation}
+esta es la representación de un punto en el modelo afino.
+
+\subsection{Propiedades de la esferesfera}
+
+\begin{teorema} \label{tm:dosEsferas}
+Dos esferas o hiperplanos $\pc{s_1}^*$, $\pc{s_2}^*$ se intersectan, son
+tangentes o parallelos, o no se intersectan si y solo si $(\pc{s_1} \wedge
+\pc{s_2})^2$ es $<, = ,> 0$ respectivamente.
+\end{teorema}
+Examinemos el caso en el que $\pc{s_1}^*$, $\pc{s_2}^*$ son ambas esferas que es
+el caso que usaremos posteriormente.
+\begin{itemize}
+\item \emph{si ellas se intersectan}, la intersección $(\pc{s_1} \wedge
+  \pc{s_2})^*$ es una esfera, como \\ $\esub{} \wedge (\pc{s_1} \wedge
+  \pc{s_2})^* \neq 0$. El centro y radio de la intersección son el mismo con 
+
+
+\end{itemize}
+
+al igual que el punto (\ref{eq:pNorm}) nomaliza
+\begin{equation} \label{eq:pNorm}
+\pc{s} =  \frac{\pc{s}}{-\esub{} \cdot \pc{s}}
+\end{equation}
+
+Para obtener el centro $\pe{p} \in \mathbb{R}^n$ aplicamos 
+\begin{equation} \label{eq:scentro}
+\pe{p} =  (\pc{s} \wedge \ps{E})\ps{E}
+\end{equation}
+
+\subsection{Propiedades de las lineas}
+
+El cuadrado de una linea (\ref{eq:deflDual}) esta dado por 
+\begin{eqnarray} \label{eq:defl2}
+(\esub{} \wedge \pc{a} \wedge \pc{b})^2 &=&
+-(\pc{b} \wedge \pc{a} \wedge \esub{}) \cdot
+(\esub{} \wedge \pc{a} \wedge \pc{b}) \nonumber \\
+&=& [(\pc{b} \wedge \pc{a}) \cdot \esub{}] \cdot
+[\esub{} \cdot (\pc{a} \wedge \pc{b})] \nonumber \\
+&=& [\pc{a} - \pc{b}] \cdot [\pc{a} - \pc{b}] \nonumber \\
+&=& (\pc{a} - \pc{b})^2
+\end{eqnarray}
+el cual es igual a la distancia Euclidiana al cuadrado del segmento que se
+forman entre los puntos $\pe{a}$ y $\pe{b}$.
+
+Una linea se pude normalizar de la siguiente manera
+\begin{equation} \label{eq:lineNormalizada}
+\pc{L}^* =  \frac{\pc{L}^*}{\sqrt{\pc{L}^* \cdot \pc{L}^*}}
+\end{equation}
+al normalizar, el segmento que forman sus dos puntos $\pe{a}$ y $\pe{b}$
+tienen una distancia unitaria.
+
+Para recuperar los vectores correspondientes al momento y la dirección de una
+linea se aplican las siguientes formulas
+\begin{eqnarray} 
+\pe{r}&=&\pc{L}^{*} \cdot \ps{E} \label{eq:linePropDir} \\
+\pe{m}&=& \esub{+} \cdot \pc{L} \label{eq:linePropMom}
+\end{eqnarray}
+en donde $\pe{r}, \pe{m} \in \mathbb{R}^3$. 
+
+Para encontrar el punto $\pe{p} \in \mathbb{R}^3$
+que corresponde al punto mas cercano al origen que pertenece a la linea, se
+aplican las formulas (\ref{eq:linePropDir}) y (\ref{eq:linePropMom})
+normalizando previamente la linea con (\ref{eq:lineNormalizada})
+\begin{equation} \label{eq:linePropPun}
+\pe{p} =  -\pe{r} \cdot \pe{M}
+\end{equation}
+en donde $\pe{M} = \pe{m}\ps{I_E}$ es un bivector.
+
+La distancia de un punto $\pc{x} \in \mathcal{G}_{4,1}$ a una linea $\pc{L}^*
+\in \mathcal{G}_{4,1}$
+se basa en (\ref{eq:propRho}), formando una esfera que tenga su centro $\pc{p}
+\in \pc{L}^*$ y el punto $\pc{x}$ en la superficie de la esfera, como se muestra
+en (\ref{eq:defa_p}) aplicando (\ref{eq:defa_b})
+\begin{equation} \label{eq:linePropDis}
+\rho^2 = \left( \frac{\pc{L}^* \cdot \pc{x}}
+			{\pc{L}^* \cdot \pc{x} \cdot \esub{}} \right)^2 
+\end{equation}
+donde $\pc{L}^* \cdot \pc{x} = \pc{z}$ es un circulo que pasa por $\pc{x}$
+con centro en $\pc{p} \in \pc{L}^*$ y el plano $\pc{L}^* \cdot \pc{x} \cdot \esub{} = \pc{P}$
+es el plano donde llace el circulo $\pc{z}$. Con (\ref{eq:linePropDis}) se puede
+sacar el vector dirección entre la linea $\pc{L}^*$ y el punto $\pc{x}$,
+utilizando el centro $\pc{p}$ y el mismo punto $\pc{x}$ para crear una linea
+entre ellos  y aplicar la ecuación (\ref{eq:linePropDir}).
+
+\subsection{Propiedades del Par de Puntos}
+
+Sea $\pc{PP}^* = \pc{p_1} \wedge \pc{p_2}$, entonces para poder recupear los dos
+puntos que estan en la entidad \emph{par de puntos} se aplica la siguiente
+formula
+\begin{equation} \label{eq:PPcompGral}
+\pc{p_{1,2}} =  \frac{\pc{PP}^{*} \pm \sqrt{\pc{PP}^{*} \cdot \pc{PP}^{*}}}
+				{\pc{PP}^{*} \cdot \esub{}}
+\end{equation}
+donde
+\begin{eqnarray} 
+\pc{PP}^{*} - \sqrt{\pc{PP}^{*} \cdot \pc{PP}^{*}}=&\pc{p_1}\pc{p_2}&=
+\pc{p_1} \cdot \pc{p_2} + \pc{p_1} \wedge \pc{p_2}
+\label{eq:PPplus} \\
+\pc{PP}^{*} + \sqrt{\pc{PP}^{*} \cdot \pc{PP}^{*}}=&-\pc{p_2}\pc{p_1}&=
+-\pc{p_1} \cdot \pc{p_2} + \pc{p_1} \wedge \pc{p_2}
+\label{eq:PPminus}
+\end{eqnarray}
+y $\pc{PP}^{*} \cdot \esub{} = \pc{P} $ es el plano tangente ubicado entre
+el par de puntos a una distancia equidistante de cada punto.
+
+\subsection{Propiedades de los motores}
 
 %\begin{equation} \label{}
 %\end{equation}

@@ -1,28 +1,301 @@
-\chapter{Navegación Robótica}
+\chapter{Navegación Robótica en 2D}
 
-\section{Introcucción}
-
-Aqui se habla sobre la navegacion, donde estoy, a donde voy y todo eso
+La creación de mapas para un robot móvil es uno de los problemas fundamentales
+en la robótica. En la literatura, el problema de creación de mapas con 
+robots móviles es frecuente mente llamado \emph{problema de localización y 
+creación de mapas simultaneo} (\emph{simultaneous localization and mapping problem}, SLAM) 
+\cite{MapBuildDynamic, SLAMwithTracking}. Esto es porque la creación de mapas 
+incluye a los dos, estimación relativa de la posición del robot con el mapa y 
+generación de un mapa usando el sensor de entrada y la estimación acerca de la
+pose del robot.
 
 \section{Construcción de Mapas basadas en segmentos de lineas usando Laser}
 
+Hay básicamente dos tipos de mapas adecuados para la localización, el mapa de
+celdas ocupadas (\emph{occupancy grid map}) y el mapa basado en primitivas
+geométricas (\emph{geometric primitive map}). El mapa de celdas ocupadas
+representa el entorno que le rodéa como un arreglo de celdas bidimencional, cada
+una indicando la posibilidad de que esten ocupadas. Es facil de constuir, y
+especialmente aceptable para sensores de rango impresiso como lo son los de
+ultrasonido. Pero es dificil para su uso directamente en la localización y
+planeo de rutas.
+
+El mapa basado en primitivas geométricas ha sido explotado en varias
+investigaciones \cite{LineSegmentMap, SLAMwithTracking}. El segmento de lineas
+es la primitiva  mas ampliamente usada. Dado que no todos los objetos provéen
+segmentos de lineas, estos mapas no pueden dar una región cerrada y conectada
+como los mapas de celdas ocupadas.
+
 \subsection{Usando segmentos de lineas envez de puntos}
+
+La utilización de un laser 2D ha crecido popularmente en la aplicación de
+robots moviles. Este provée digitalización densa de datos y medidas mas
+concretas a comparación de otros sensores como los ultrasonido e infrarojos. Las
+mediciones muestran claramente las caracteristicas de una linea para un ambiente
+ordinario entre muros, como se muestra en la figura \ref{fig:laser2dscan}.
+\begin{figure}[ht]
+	{\centering \includegraphics{imgs/imagen.eps} \par}
+	\caption{Muestra simple de datos obtenidos por el laser de un pasillo} \label{fig:laser2dscan}
+\end{figure}
+
+Como entidad geométrica, la linea provée una información amplia y precisa, pero
+con mucho menos carga de información que los puntos que pertencen a ella. Es por
+eso que es mas aceptable que un algoritmo de basado en lineas sea mas eficiente
+que uno basado en puntos.
+
+Para extraer los segementos de linea de un rango de puntos obtenidos de laser,
+usaremos el metodo de \emph{rompimiento de lineas recursivo} (\emph{recursive
+line splitting}), el cual es confiable y rapido. Varios pasos de este metodo son
+explicados a continuación.
+
+Sea $V$ el vector resultante de las mediciones del
+Laser y $v_i \in V$, $i=1\dots n$ una muestra de este vector con coordenadas $x$
+y $y$, ($v_i=(v_{i_x},v_{i_y})$). Sea $L$ el conjunto de los conjuntos de puntos,
+los cuales forman lineas de $V$ y $L_1=V$ es el primer conjunto a evaluar.
+\begin{enumerate}
+\item Forme una linea con los puntos inicial y final.\\
+Sea $L_k$ un conjunto de puntos que forma la linea $\pe{l}_k$ desde $v_p$ hasta
+$v_f$, donde $v_p, 
+v_f \in L_k$, son los puntos iniciales y finales de $L_k$ y del segmento de la
+linea $\pe{l}_k$. Donde $\pe{l}_k=(\pe{a},  \pe{b},  \pe{c})^T
+$ es un vector de 3 entradas que representa una linea que satisface
+\begin{equation}
+\pe{l}=\pe{a}v_{f_x} + \pe{b}v_{f_y} + \pe{c} = 0
+\end{equation}
+\item Encuentre el punto mas lejano (mayor distancia) de esta linea.\\
+Sea $v_{md}=\max\{ d(\pe{l}_k, v_i) \}$ \ $ \forall v_i \in L_k$, donde $
+d(\pe{l}_k, v_i)$ es la distancia de un punto a una linea y esta definida como
+\begin{equation}
+d(\pe{l},p)=\frac{\pe{a}p_x + \pe{b}p_y + \pe{c}}{\sqrt{\pe{a}^2 + \pe{b}^2}}
+\end{equation}
+donde $p=(p_x, p_y)$ es un punto en 2D.
+\item Si esta distancia es pequeña, se ha econtrado una linea.\\
+Si $v_{md} < \xi$, entonce $L_k$ representa al conjunto de puntos que
+pertenecen a una linea, donde $\xi$ es una cota
+inferior, la cual representa la distancia maxima de error de un punto para
+pertenecer a una linea.
+\item Si no, divida el grupo de puntos en este punto y repita.\\
+Si $v_{md} \geq \xi$, entonces dividimos $L_k=L_{k_1} \cup L_{k_2}$ en dos
+grupos donde $v_p,v_{p+1},\dots,v_{md} \in L_{k_1}$ y $v_{md+1},\dots,v_{f}
+\in L_{k_2}$. Ahora con estos dos nuevos conjuntos repetimos para cada uno desde
+el paso inical hasta encontrar un conjunto que represente a una linea.
+\end{enumerate}
+
+La cardinalidad de $|L|$ es igual al número de segmentos de lineas
+extraidas de la lectura del laser. Una vez obtenidos estos conjuntos
+de puntos $L_k$, y sus lineas respectivas $\pe{l}_k$, verificamos la inclinación
+para cada linea de $L$, para fusionar aquellas lineas que tengan una inclinación
+menor a una cota $\phi_\xi$, esto es:
+
+Sea $\phi_k$ el ángulo de inclinación de $\pe{l}_k$,
+entonces $\forall \pe{l}_k \in L$ si $|\phi_k - \phi_{k-1}| < \phi_\xi$,
+fusionamos $L_k$ y $L_{k+1}$, ($L_n = L_k \cup \L_{k+1}$) y formamos la linea
+respectiva $\pe{l}_n$ con los puntos $v_p \in L_k$ y $v_f \in L_{k+1}$.
+
+\noindent Rectificamos estas lineas
+dado que $\forall \pe{l}_k \in L$ son lineas creada por los puntos $v_p$ y
+$v_f$. Utilizando el método de Minimos Cuadrados podemos rectificar esta linea
+para que represente la linea que esta pasando por el conjunto de puntos de
+$L_k$ (ver fig \ref{fig:laserPunLin} (b)). Una vez rectificada esta linea
+podemos extraer sus caracteristicas que la representan.
+
+Como la dirección del barrido  para la obtención de los puntos del laser son a
+favor del reloj o contra del reloj, la linea obtenida tendra una dirección. Esto
+es importante para verificar la correspondencia de lineas. En otras palabras si
+$\pe{l}_k \cdot \pe{l}_m = 1$ tienen la misma dirección y si $\pe{l}_k \cdot
+\pe{l}_m = -1$ son de direcciónes opuestas.
+
+También se obtiene 
+una distancia $\rho$  que representa la \emph{distancia de Hesse}
+y un ángulo $\theta \in [0,2\pi)$ del punto mas cercano a la linea en
+coordenadas polares. Estos dos ultimos podemos asociarlos con la
+\emph{transformada de lineas de Hough}.
+\begin{figure}[ht]
+	{\centering \includegraphics{imgs/imagen.eps} \par}
+	\caption{(a) Extracción de la linea desde los puntos obtenidos, 
+	(b) Correción de linea extraida y sus propiedades}
+	\label{fig:laserPunLin}
+\end{figure}
+
+La estructra de nuestro segmento de linea $\pe{l}_k$ del conjunto de puntos de
+$L_k$ tendría los siguientes miembros:
+$(x_{i},y_{i})$ punto incial, $(x_{f},y_{f})$ punto final, $(\rho)$ distancia
+de Hesse, $(\theta)$ ángulo en coor\-denadas polares del punto mas cercano al
+origen, $(p_{x_{c}},p_{y_{c}})$ punto mas cercano al origen y
+los paremetros de la
+descripción o representación de la linea $(a,b,c)$ donde $ax+by+c=0$.
+
+\subsubsection{Utilización de las caracteristicas de la transformada Hough de
+		lineas}
+
+La transformada de Hough \cite{WEBplanetmathHough} es una tecnica general para
+la identificación del lugar y orientación de ciertos tipos de entidades
+geometricas en el tratamiento de imágenes digitales. La transformada consiste en
+la parametrización de la descripción de una entidad en cualquier lugar en el
+espacio de la imagen original. Se genera un acoplamiento de valores en el
+espacio definido de estos parametros, y para cada punto de acoplamiento se van
+acumulando los valores anteriores, indicando que tan bien se generan
+los parametros correspondientes de una entidad en la imagen dada. Los valores de
+los puntos de acumulación relativamente de mayor valor describen una identidad
+que puede ser mapeada a la imagen original, correspondiendo esta con una entidad
+presente en la imagen.
+
+La forma mas simple de la transformada de Hough es la transformada de Hough de 
+lineas. Utilizando una representación de la linea en su forma normal.
+\begin{equation} \label{eq:HoughlineDef}
+x\cos\theta + y \sin\theta = \rho
+\end{equation}
+esta ecuación especifica una linea pasando por $(x,y)$ que es perpendicular a la
+linea trasada desde el origen hasta $(\rho, \theta)$, en el espacio de
+coordenadas polares (i.e.,$(\rho\cos\theta,\rho\sin\theta)$ en coordenadas
+rectangulares, ver fig. \ref{fig:HoughDef}). Para cada punto $(x,y)$ en la
+linea, $\theta$ y $\rho$ son constantes.
+\begin{figure}[ht]
+	{\centering \includegraphics{imgs/imagen.eps} \par}
+	\caption{Descripción parametrica de una linea recta} \label{fig:HoughDef}
+\end{figure}
+
+Ahora, para cada punto $(x,y)$ dado, podemos obeter lineas pasando sobre este
+punto resolviendo (\ref{eq:HoughlineDef}) para $\rho$ y $\theta$, iterando sobre
+los pusibles valores del ángulo $\theta$. Este metodo es númericamente estable
+para correspondencias de lineas en cualquier ángulo.
+
+Con la tranformada de Hough podemos tener representada una linea con solo dos
+entradas ($\rho,\theta$). Estos los podemos sacar con el punto mas cercano al
+origen que pertenesca a la linea.
 
 \subsubsection{Correspondencia de lineas}
 
+Dos conjuntos de segemntos de lineas, uno extraido de la lectura del laser $L$,
+y otro del mapa global antes construido $G$, pueden ser facilmente
+asociados para calcular
+la posición actual del robot. Esta tarea es la de \emph{localización local}. Las
+lecturas del \emph{odometro} son usadas para una aproximación del movimiento mas
+exacto.
+
+Para encotrar las correspondencias de los pares de segmento de linea, primero
+tranformamos los segmentos de linea de la lectura de laser actual en base a las
+coordenadas globales con el movimiento aproximado de el robot mobil. Despues,
+una verificación de la asociación de los segmentos es realizada, un segmento
+actual contra todos los demas del mapa global, basada en los siguientes
+criterios:
+
+Sea $M$ una matriz de proximidad de los segmentos, con dimenciones $|G| \times
+|L|$, en donde las entradas $m_{g,l}$ estan compuestas  por 
+\begin{displaymath}
+m_{g,l}=\sqrt{diffTheta(\theta_{G_g},\theta_{L_l})^2 +
+(\rho_{G_g} + \rho_{L_l})^2}\hspace{10pt}; g=1\dots|G|, l=1\dots|L|,
+\end{displaymath}
+donde $(\theta_{G_g}, \rho_{G_g})$ y $(\theta_{L_l}, \rho_{L_l})$ representan
+los segmentos de linea de los conjuntos $G$ y $L$ respectivamente. La función 
+$diffTheta(\theta_{G_g},\theta_{L_l})$ la podemos definir como
+\begin{equation} \label{eq:diffTheta}
+diffTheta(\theta_{a},\theta_{b}) = 
+\left\{ \begin{array}{ll}
+\theta_{a} - \theta_{b} - 2\pi & \textnormal{si } \theta_{a} > \theta_{b}
+\textnormal{ y } \theta_{a} + \theta_{\xi} \geq 2\pi
+\textnormal{ y } \theta_{b} + \theta_{\xi} \leq 0\\
+\theta_{a} - \theta_{b} + 2\pi & \textnormal{si } \theta_{a} < \theta_{b}
+\textnormal{ y } \theta_{b} + \theta_{\xi} \geq 2\pi
+\textnormal{ y } \theta_{a} + \theta_{\xi} \leq 0\\
+\theta_{a} - \theta_{b} & \textnormal{si no se cumplen los casos anteriores}
+\end{array} \right.
+\end{equation}
+en donde $\theta_{\xi}$ es una cota que nos indica si estamos cerca del ángulo
+$0 = 2\pi$. La funcíón $diffTheta$ se puede ilustar en la figura
+\ref{fig:diffTheta}. Dado que los ángulos $\theta_k$ estan  en un rango de 
+$[0,2\pi)$  y son ciclicos, la diferencia de estos la podemos expresar llendo 
+hacia un sentido o hacia el otro.  Ya que el sentido de incremento en los grados
+es contra de las manecillas del reloj, el giro a favor de este tiene que ser
+positivo y el giro en contra tiene que ser negativo. Esto es si $\theta_a -
+\theta_b = \theta_c$, si $\theta_a > \theta_b$, $\theta_c$ tiene que ser
+positivo, o si $\theta_a < \theta_b$, $\theta_c$ tiene que ser negativo.
+ Veamos un ejemplo de esto:
+
+Sea $\theta_a = \frac{19}{10}\pi$ y $\theta_b = \frac{2}{10}\pi$, y su
+diferencia
+$\theta_a - \theta_b = \frac{19}{10}\pi - \frac{2}{10}\pi = \frac{17}{10}\pi$.
+Esta diferencia tiene que ser constante aun si le sumamos algún ángulo a esta
+diferencia. Si sumamos $\pi$ a $\theta_a$ y $\theta_b$, nos queda
+$\theta_{a+\pi} = \theta_a + \pi =
+\frac{19}{10}\pi + \pi = \frac{29}{10}\pi = \frac{9}{10}\pi$ y $\theta_{b+\pi} =
+\theta_b + \pi =\frac{2}{10}\pi + \pi = \frac{12}{10}\pi $, ahora hacemos la
+diferencia $\theta_{a+\pi} - \theta_{b+\pi} =
+\frac{9}{10}\pi - \frac{12}{10}\pi = -\frac{3}{10}\pi$. Vemos que
+$\frac{17}{10}\pi + 2\pi{}k = -\frac{3}{10}\pi + 2\pi{}r$, para algún $k,r \in
+\mathbb{Z}$, pero para fines del calculo necesitamos
+estandarisar las mediadas y saber cual de estas medida vamos a utilizar. Si
+aplicamos (\ref{eq:diffTheta}) a $\theta_a$ y $\theta_b$ nos queda
+\begin{displaymath}
+diffTheta(\theta_a,\theta_b)=-\frac{3}{10}\pi
+\end{displaymath}
+donde $\theta_{\xi} = \frac{2}{10}\pi$. Dandonos un resultado estandar para
+cualquier diferencia de ángulos.
+
+\begin{figure}[ht]
+	{\centering \includegraphics{imgs/imagen.eps} \par}
+	\caption{Diferencia entre ángulos. (a) Una diferencia de $\theta_a -
+	\theta_b$ y $\theta_c - \theta_d$. (b) Una diferencia de ángulos cercano
+	al origen $\theta_m - \theta_n$.} \label{fig:diffTheta}
+\end{figure}
+
+Sea $V_m$ el vector de correpondencias
+
+\subsection{Calculando la Localización Local}
+
+La localización local es realizada en base a la correspondencia de los pares de
+segmento de lineas. Si hay correspondencia en los segmentos de lineas, no todos
+son paralelos, con ello podemos calcular la posición actual. Como los
+dispositivos de laser que actualmente se usan tienen un amplio ángulo de
+medición, muchas de las veces se satisface esta condición.
+
 \subsection{Construcción de Mapas}
 
-\section{Reconstrución de Objetos 3D usando visión estereo}
 
-\section{Modelado en 3D y unificación de coordenadas}
+\section{Uso del Álgebra Conformal para la creación de Mapas}
 
-\subsection{Uso de motores en 3D}
+Viendo esta estructura vemos que en álgebra conformal existe una entidad
+que puede tener estas caracteristicas, la entidad \emph{Par de Puntos}
+(\ref{eq:defPPDual}).
 
-\subsubsection{Propiedades de los motores}
+Con esta identidad tenemos los puntos finales e iniciales en ella misma,
+podemos calcular la distancia de Hesse, el punto mas cercano
+al origen y con él, su ángulo, y sacar la linea que pasa entre este par de
+puntos.
 
-\subsection{Modelado de dispositivos de entrada}
+Sea $\mathit{E2C}: \mathcal{G}_{2} \rightarrow \mathcal{G}_{4,1} $ una
+función inyectiva que mape los puntos de $\mathcal{G}_{2}$ a $\mathcal{G}_{4,1}$
+ y tomando las bases de (\ref{eq:xConfDef}) la definimos de la siguiente forma
+\begin{equation} \label{eq:E2CDef}
+\mathit{E2C}(x,y) = x\esub{1} + y\esub{2} +  0\esub{3} +
+	\frac{1}{2}(x^2 + y^2)\esub{} + \esub{0}
+\end{equation}
+las propiedad de inyectividad se ven en que
+$\mathcal{G}_{2} \subset \mathcal{G}_{3} \subset \mathcal{G}_{4,1}$, su inversa
+se define como $ \mathit{E2C}^{-1}(x\esub{1} + y\esub{2} + z\esub{3} +
+\frac{1}{2}(x^2 + y^2 + z^2)\esub{} + \esub{0}) = (x,y)$. Con esto estamos
+diciendo que estamos trabajando sobre un plano determinado de $\mathcal{G}_{3}
+\subset \mathcal{G}_{4,1}$.
 
-\subsubsection{Unificado de coordenadas}
+Ahora, séan $\pc{p_{i}}$ y $\pc{p_{f}}$ los puntos iniciales y finales mapeados
+respectivamente a $\mathcal{G}_{4,1}$ y $\pc{PP}^* = \pc{p_{i}} \wedge \pc{p_{f}}$
+la entidad Par de Puntos,
+
+La estructura del segmento de linea la podemos recuperar de la siguiente forma:
+\begin{description}
+\item[Punto inicial y final]: aplicando la formula (\ref{eq:PPcompGral}) a
+$\pc{PP}^*$ y $\mathit{E2C}^{-1}$
+\item[Distancia de Hesse]: aplicando la formula (\ref{eq:linePropDis}) con la
+\emph{representación de la linea} y $\esub{0}$
+\item[Punto mas cercano al origen]: aplicando la formula de (\ref{eq:linePropPun})
+\item[Ángulo en coordenadas polares del punto mas cercano]: ya obtenido el punto
+mas cercano en $\mathcal{G}_{4,1}$, mapeamos este punto a $\mathcal{G}_{2}$ con
+$\mathit{E2C}^{-1}$,  se saca su represetación polar y de ahi su ángulo.
+\item[Representación de la linea]: $\pc{PP}^* \wedge \esub{}$, esta no es
+examentamente igual a $(a,b,c)$ pero es la representación de la linea en
+$\mathcal{G}_{4,1}$, y  teniendo los puntos inicial y final se puede recuperar
+$(a,b,c)$.
+\end{description}
 
 %\begin{equation} \label{}
 %\end{equation}

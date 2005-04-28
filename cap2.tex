@@ -9,7 +9,7 @@ introducida por David Hestenes en la decada de 1960.
 
 El álgebra de Clifford (o geométrica) tiene la propiedad de representar
 \emph{entidades de orden mayor} en forma simbilica compacta y acutuar en ellas
-de forma lineal. Una \emph{entidad de grado mayor} pude ser visto como un
+de forma lineal. Una \emph{entidad de grado mayor} puede ser visto como un
 subespacio del espacio vectorial. Esto significa por ejemplo, que lineas y
 planos son llamados entidades de orden mayor, que son representadas como
 únicos elementos en el álgebra de Clifford.
@@ -146,7 +146,7 @@ $N$ de $\mathcal{G}_n$ tal que $MN=NM=1$. El elemento $N$, si esté existe, es
 ejemplo, un vector nulo\footnote{Un vector $\pe{a}$ es nulo si $\pe{a}^2=0$} de
 $\mathcal{G}_n$ no es invertible, pero cualquier
 vector no nulo $\pe{a}$ es invertible, con 
-\begin{equation} \label{eq:sum_M}
+\begin{equation} \label{eq:sum_M2}
 \pe{a}^{-1}=\frac{1}{\pe{a}}=\frac{\pe{a}}{\pe{a}^2}
 \end{equation}
 Esta capacidad del álgebra geométrica para la división de vectores facilita
@@ -243,6 +243,11 @@ y generalizando, la \emph{reversión} para un multivector
 \begin{equation} \label{eq:DefRevMul}
 \langle \widetilde{M} \rangle{}_i = (-1)^{\frac{i(i-1)}{2}} \langle M \rangle{}_i, \textnormal{ para } M \in \mathcal{G}_{n}, 0 \leq i \leq n.
 \end{equation}
+Dado un producto geométrico de varios multivectores $D=ABC$, donde 
+\emph{A,B,C,D} $\in \mathcal{G}_n$ la reversión de estos esta dada por
+\begin{equation} 
+\widetilde{D}=\widetilde{ABC}= \widetilde{C} \widetilde{B} \widetilde{A}
+\end{equation}
 
 La \emph{involución principal} de $\mathcal{G}_n$, también llamada \emph{
 involución de grado} es denotada por "$\widehat{\hspace{8pt}}$", y definida por
@@ -253,6 +258,12 @@ involución de grado} es denotada por "$\widehat{\hspace{8pt}}$", y definida por
 El \emph{producto conmutador} $A \times B$ es definido para cualquier multivector \emph{A} y \emph{B} por
 \begin{equation} \label{eq:DefConm}
 A \times B \equiv \frac{1}{2}(AB-BA)=-B \times A.
+\end{equation}
+
+La función exponencial de un multivector \emph{M} puede ser expresada en series
+de expanción, como
+\begin{equation} \label{eq:expM}
+exp(M)=\sum_{k=0}^{\infty}\frac{M^{k}}{k!}
 \end{equation}
 
 
@@ -404,16 +415,26 @@ conjunto $\mathbb{N}^{n+1}$ de todos los vectores nulos en $\mathbb{R}^n$ es
 llamado \emph{cono nulo}, y los puntos generalizados homogenios de grado
 superior es llamado \emph{horosfera} (ver fig. \ref{fig:horosfera}).
 
-Un vector en este espacio puede ser representado como
+Un vector en este espacio puede ser representado como una \emph{descomposición
+ortogonal}
 \begin{equation} \label{eq:defaPePe}
 \pc{a}= P_{\ps{E}}(\pc{a}) + P_{\ps{E}}^{\perp}(\pc{a})
 \end{equation}
-
+donde los operadores de proyección $P_{\ps{E}}$ y reyección
+$P_{\ps{E}}^{\perp}$ estan dados por
+\begin{eqnarray}
+&&P_{\ps{E}}(\pc{a}) = (\pc{a} \cdot \ps{E})\ps{E} = \alpha\esub{0} + \beta\esub{}
+\in \mathbb{R}^{1,1} \label{eq:defPea1}\\
+&&P_{\ps{E}}^{\perp}(\pc{a}) =  (\pc{a} \cdot \ps{E}^*)\widetilde{\ps{E}^*} =
+(\pc{a} \wedge \ps{E})\ps{E} = \pe{a} \in \mathbb{R}^n\label{eq:defPea2}
+\end{eqnarray}
 
 El espacio vectorial conformal derivado de $\mathbb{R}^3$ es denotado como 
 $\mathbb{R}^{4,1}$. Una base esta dada por $\{\esub{1}, \esub{2}, \esub{3},
 \esub{+}, \esub{-}\}$. El álgebra correspondiente $\mathcal{G}_{4,1}$ contiene
-$2^5 = 32$ elementos. El pseudoescalar unitario esta denotado como
+$2^5 = 32$ elementos. El pseudoescalar unitario\footnote{El pseudoescalar
+unitario de $\mathcal{G}_3$ se representa como $\ps{I_{E}=\esub{123}}$} esta
+denotado como
 \begin{equation} \label{eq:IcDef}
 \ps{I_{c}}=\esub{+\_123}=\ps{EI_{E}}
 \end{equation}
@@ -515,6 +536,7 @@ donde
 &=&\pe{p}+\frac{1}{2}(\pe{p}^2 - \rho^2)\esub{}+\esub{0}
 \label{eq:defS}
 \end{eqnarray}
+es la representación de la esfera en el álgebra conformal.
 La entidad $\pc{s}$ tiene las propiedades
 \begin{eqnarray} \label{eq:propRho}
 \pc{s}^2&=& \rho^2 > 0 \\
@@ -523,10 +545,10 @@ La entidad $\pc{s}$ tiene las propiedades
 Con estas propiedades podemos recuperar la forma (\ref{eq:defS}) y el centro
 $\pc{p}$.
 
-Alternativamente, una esfera pude ser representada en su forma dual de
-$\pc{s}^*=\pc{s}\ps{I}^{-1}$. La ventaja de la forma dual de la esfera es que
-puede ser calculada desde 4 puntos (en 3D) que esten en su superficie y pude ser
-escrita de la forma 
+Alternativamente, una esfera puede ser representada en su forma dual de
+$\pc{s}^*=\pc{s}\ps{I_c}^{-1}$. La ventaja de la forma dual de la esfera es que
+puede ser calculada desde 4 puntos (en 3D) que esten en su superficie y
+puede ser escrita de la forma 
 \begin{equation} \label{eq:defsDual}
 \pc{s}^* = \pc{a} \wedge \pc{b} \wedge \pc{c} \wedge \pc{d}
 \end{equation}
@@ -569,7 +591,7 @@ $\pc{s_1}$ y $\pc{s_2}$. Esto significa que para cada punto $\pc{x} \in \pc{z}$
 \end{equation}
 Asumiendo que $\pc{s_1}$ y $\pc{s_2}$ son linearmente independientes, podemos
 escribir 
-\begin{eqnarray} \label{eq:xenZyS}
+\begin{eqnarray} \label{eq:xenZyS2}
 \pc{x} \in \pc{z} &\iff& (\pc{x} \cdot \pc{s_1})\pc{s_2} - (\pc{x} \cdot
 \pc{s_2})\pc{s_1} = 0 \nonumber \\
 &\iff& \pc{x} \cdot (\pc{s_1} \wedge \pc{s_2}) = 0 \nonumber \\
@@ -587,7 +609,7 @@ sobre él, como
 
 \subsubsection{Linea}
 
-Las \emph{lineas}, así como el caso de los planos, se puden definir como un
+Las \emph{lineas}, así como el caso de los planos, se pueden definir como un
 circulo que pasa por el punto en el infinito haciendo un circulo de radio
 infinito y su forma dual se define como
 \begin{eqnarray} \label{eq:deflDual}
@@ -599,7 +621,42 @@ infinito y su forma dual se define como
 donde $\pe{M}=\pe{a} \wedge \pe{b}$ es un bivector representando
 el momento y $\pe{r} =\pe{b} - \pe{a}$ representa la dirección de la linea en
 coordenadas de Plücker.
-También se pude ver que esta linea pasa por los puntos $\pe{a}$ y $\pe{b}$.
+También se puede ver que esta linea pasa por los puntos $\pe{a}$ y $\pe{b}$.
+
+\begin{table}[t]
+\begin{tabular}{|l|l@{ }c|l@{ }c|}
+\hline
+Entidad & Representación & Grado & Representación Dual & Grado \\
+\hline
+Esfera & $\pc{s}=\pe{p}+\frac{1}{2}(\pe{p}^2 - \rho^{2})\esub{} + \esub{0} $ &
+1 & $\pc{s}^* = \pc{a} \wedge \pc{b} \wedge \pc{c} \wedge \pc{d}$ & 4 \\
+
+Punto & $\pc{x}=\pe{x}+\frac{1}{2}\pe{x}^{2}\esub{} + \esub{0}$ &
+1 & $\pc{x}^* = (-\ps{E}\pe{x} - \frac{1}{2}\pe{x}^2\esub{} + \esub{0})\ps{I_{E}} $ & 4 \\
+
+Plano & $ \pc{P} = \pe{N}\ps{I_E} - d\esub{}$ & 
+1 & $\pc{P}^* = \esub{} \wedge \pc{a} \wedge \pc{b} \wedge \pc{c}$ & 4 \\
+& \hspace{1cm}$ \pe{N} = (\pe{a} - \pe{b}) \wedge (\pe{a} - \pe{c}) $ & & &\\
+& \hspace{1cm}$ d = (\pe{a} \wedge \pe{b} \wedge \pe{c})\ps{I_E}$ & & & \\ 
+
+Linea & $\pc{L} =\pc{P_1} \wedge \pc{P_2}$ &
+2 & $\pc{L}^* = \esub{} \wedge \pc{a} \wedge \pc{b} $ & 3 \\
+&  \hspace{12pt}$ = \pe{r}\ps{I_E} + \esub{}\pe{M}\ps{I_E} $ & & & \\ 
+&  \hspace{1cm}$ \pe{r} = \pe{a} - \pe{b} $ & & & \\ 
+&  \hspace{1cm}$ \pe{M} = \pe{a} \wedge \pe{b} $ & & & \\ 
+
+Circulo & $ \pc{z} = \pc{s_1} \wedge \pc{s_1}$ &
+2 & $\pc{z}^* = \pc{a} \wedge \pc{b} \wedge \pc{c}$ & 3 \\
+&  \hspace{1cm}$ \pc{P_z}= \pc{z} \cdot \esub{}, \pc{L_z}^* = \pc{z} \wedge \esub{} $  & & & \\ 
+&  \hspace{1cm}$ \pc{p_z}= \pc{P_z} \vee \pc{L_z}, \rho = \frac{\pc{z}^2}{(\esub{} \wedge \pc{z})^2} $  & & & \\ 
+
+Par de Puntos & $ \pc{PP} = \pc{s_1} \wedge \pc{s_2} \wedge \pc{s_3} $ &
+3 & $ \pc{PP}^* = \pc{a} \wedge \pc{b}, \pc{X}^* = \esub{} \wedge \pc{x}$ & 2 \\
+\hline
+\end{tabular}
+\caption{Representación de las entidades y sus duales en Conformal}
+\label{tbl:entidades}
+\end{table}
 
 \subsection{Transformaciones Conformales}
 
@@ -720,7 +777,7 @@ veces la separación entre los hiperplanos.
 
 \subsubsection{Rotaciones}
 
-Usando (\ref{eq:DefReflex2}), las rotaciones puden ser modeladas por la
+Usando (\ref{eq:DefReflex2}), las rotaciones pueden ser modeladas por la
 compoción de dos reflexiones sobre dos
 hiperplanos intersectados en un punto $\pe{c}$ (vea fig. \ref{fig:defRotacion})
 como 
@@ -766,99 +823,208 @@ En esta sección hablaremos de los movimientos rigidos de las entidades en el
 anteriormente sobre las transformaciones conformales y su representación. Ahora
 veremos otra forma de representar algunos de esos versores.
 
-Los bivectores del algebra geometrica puden ser usados para representar
-rotaciones de entidades en el espacio de 3D. Un \emph{rotor} \textbf{R} es un elemento par
-del álgebra $\mathcal{G}_3$ que satisface $\pe{R}\widetilde{\pe{R}}=1$
-
-**********************************
-
-\begin{equation} \label{eq:defTrans}
-\mathbf{T}=exp\left(\frac{\esub{}\pe{t}}{2}\right) = (1 + \frac{\esub{}\pe{t}}{2})
+Los bivectores del algebra geometrica pueden ser usados para representar
+rotaciones de entidades en el espacio de 3D. Un \emph{rotor}\footnote{Rotor es
+una abreviación corta de \emph{rotador}} \textbf{R} es un elemento par
+del álgebra $\mathcal{G}_3$ que satisface $\pe{R}\widetilde{\pe{R}}=1$. En
+$\mathcal{G}_{4,1}$ una rotación puede ser expresada por un rotor de la forma
+\begin{equation} \label{eq:defRotor}
+\mathbf{R}=exp\left(-\frac{\theta}{2}\pc{l}\right) 
 \end{equation}
-
-\begin{equation} \label{eq:transX}
-\pc{x}' = \mathbf{T}\pc{x}\widetilde{\mathbf{T}}
-\end{equation}
-
-************************
-
-Las rotaciones sobre el origen pueden ser escritas en forma exponencial como
-\begin{equation} \label{eq:DefRotorRefl2}
-\mathbf{R} = exp\left(-\frac{\theta}{2}\pe{N}\right) 
-\end{equation}
-donde $\pe{N}$ es un bivector unitario representando el eje de rotación y
-$\theta$ es el angulo de rotación.
-
-\begin{eqnarray} \label{eq:defRotor}
-\mathbf{R}=r_0 + r_1\esub{23} + r_2\esub{31} + r_3\esub{12} = a_c + a_s\pe{n} \\
-\widetilde{ \mathbf{R} }=r_0 - r_1\esub{23} - r_2\esub{31} - r_3\esub{12} = a_c - a_s\pe{n}
+donde los componentes de este rotor $\mathbf{R} \in \mathcal{G}_{4,1}^+$ son
+similares al rotor de $\mathcal{G}_3$, un bivector unitario $\pc{l} \in \langle
+\mathcal{G}_3 \rangle_2 \subseteq \mathcal{G}_{4,1}$, el cual representa una
+linea en conformal (de magnitud unitaria) que pasa por el origen (sin momento)
+que es el eje de rotación, y un angulo $\theta$, el cual representa el ángulo
+de rotación. Usando la representación de Euler del rotor (\ref{eq:defRotor})
+nos queda como
+\begin{eqnarray} \label{eq:defRotor2}
+\mathbf{R}&=&exp\left(-\frac{\theta}{2}\pc{l}\right) \nonumber \\
+&=&cos\left(\frac{\theta}{2}\right) - sen\left(\frac{\theta}{2}\right)\pc{l}
 \end{eqnarray}
-
-\begin{eqnarray} \label{eq:defRotor}
-\mathbf{R}&=&exp\left(-\frac{\theta}{2}\pe{n}\right) \nonumber \\
-&=&cos\left(\frac{\theta}{2}\right) - sen\left(\frac{\theta}{2}\right)\pe{n}
+desarrollamos (\ref{eq:defRotor2}) para encontrar también a $\widetilde{\pe{R}}$
+\begin{eqnarray} \label{eq:defRotor3}
+\mathbf{R}= r_c - r_s\pc{l} =
+r_c - r_{s_1}\esub{23} - r_{s_2}\esub{31} - r_{s_3}\esub{12}\\
+\widetilde{\mathbf{R}} = r_c + r_s\pc{l} =
+r_c + r_{s_1}\esub{23} + r_{s_2}\esub{31} + r_{s_3}\esub{12} 
 \end{eqnarray}
-
+La rotación de una entidad (punto, esfera, linea, plano, par de puntos, circulo)
+puede ser realizada multiplicando la entidad por
+\textbf{R} por la izquierda y por su reverso $\widetilde{\pe{R}}$ por la
+derecha. Por ejemplo, la rotación de un punto puede ser escrita como
 \begin{equation} \label{eq:rotax}
 \pc{x}' = \mathbf{R}\pc{x}\widetilde{\mathbf{R}}
 \end{equation}
-
+Un rotor representa el grupo de SO(3) en el álgebra geometrica euclidiana. Como
+el rotor es un versor en $\mathcal{G}_n$, pertenece al grupo de versores,
+entonces el producto geometrico de dos rotores $\pe{R}=\pe{R}_1\pe{R}_2$
+resulta en un nuevo rotor. De esto se sigue que
 \begin{equation} \label{eq:rotax2}
 \pc{x}' = \mathbf{R}\pc{x}\widetilde{\mathbf{R}} = (\mathbf{R_{2}R_{1}})\pc{x}(\widetilde{\mathbf{R_1}}\widetilde{\mathbf{R_2}})
 \end{equation}
 
-\begin{equation} \label{eq:expM}
-exp(M)=\sum_{k=0}^{\infty}\frac{M^{k}}{k!}
+Para transladar una entidad respecto a un vector de translación $\pe{t} \in
+\langle \mathcal{G}_3 \rangle_1$, usamos el \emph{translador}, $\pe{T} \in
+\mathcal{G}_{4,1}$,
+\begin{equation} \label{eq:defTrans}
+\mathbf{T}=exp\left(\frac{\esub{}\pe{t}}{2}\right) = (1 + \frac{\esub{}\pe{t}}{2})
 \end{equation}
+utilizando (\ref{eq:expM}) y la restricción $\esub{}^k=0$ para $k \geq 2$. Un
+translador es un rotor especial actuando en el infinito usando el vector nulo
+$\esub{}$. Similar a la rotación, una entidad puede ser transladada
+multiplicando la entidad por $\pe{T}$ por la izquierda y por su reverso
+$\widetilde{\pe{T}}$ por la derecha.
+\begin{equation} \label{eq:transX}
+\pc{x}' = \mathbf{T}\pc{x}\widetilde{\mathbf{T}}
+\end{equation}
+
+Para expresar un movimiento rigido, la aplicación consecutiva de un rotor y un
+translador pueden ser escritos como el producto de ellos. Tal operador es
+expresado como \textbf{M},
+\begin{equation} \label{eq:defMotor}
+\pe{M} = \pe{T}\pe{R}
+\end{equation}
+Es un multivector especial de grado par llamado \emph{motor}, el cual es la
+abreviación de \emph{momento y vector}. El movimiento rigido por ejemplo de un
+punto $\pc{x}$ puede ser escrito como 
+\begin{equation} \label{eq:mx_m}
+\pc{x}' = \pe{M}\pc{x}\widetilde{\pe{M}} =
+\pe{T}\pe{R}\pc{x}\widetilde{\pe{R}}\widetilde{\pe{T}}
+\end{equation}
+
+Esta formalización del desplazamiento rigido puede ser utilizada para cualquier
+entidad en al álgebra conformal (mensionadas en el cuadro \ref{tbl:entidades}).
+Esta representación es en contraste para formar una definición de motores en
+el marco del
+álgebra de motores \cite{bayro01book}, el álgebra $\mathcal{G}_{3,0,1}^+$ la
+cual formula la kinematica en un espacio compuesto por lineas y el cual es
+isometrico al álgebra de cuaterniones duales.
+
+\subsubsection{Transformaciones de giro y tornillo}
+
+Ahora siguendo la definición del motor en el álgebra conformal y basados en el
+rotor llamado de \emph{giro}. Todo movimiento rigido puede ser expresado como un
+giro o movimiento de tornillo, el cual es una rotación sobre una linea en el
+espacio (en general, que no pase por el origen)\footnote{Tal operador también es
+llamado \emph{rotación general}} combinado con una translación a lo largo de
+esta linea. El el álgebra geométrica conformal es posible user los rotores y
+transladores para expresar movimientos de tornillo en el espacio.
+
+Para modelar la rotación de un punto $\pc{x}$ alrededor de una linea $\pc{L}$
+arbritraria en el espacio, la idea general es transladar el punto $\pc{x}$ con
+el vectro de distancia entre la linea $\pc{L}$ y el origen, para realizar la
+rotación en el orgien y transladar de regreso el punto transformado.
+Entonces el motor $\pe{M} \in \mathcal{G}_{4,1}^+$ describe una rotación 
+general que tiene la forma
+\begin{equation} \label{eq:M_tr_t}
+\pe{M} = \pe{T}\pe{R}\widetilde{\pe{T}} = \pe{R}_{\pc{L}}
+\end{equation}
+donde se puede ver la tranlación, la rotación y la translación de regreso
+respectivamente. (\ref{eq:M_tr_t}) se puede expresar como un rotor sobre la linea
+$\pc{L}$ al aplicarlo a un punto nos queda de la forma
+\begin{equation} \label{eq:M_tr_tx}
+\pc{x}' = \pe{R}_{\pc{L}} \pc{x} \widetilde{\pe{R}_{\pc{L}}} =
+\pe{T}\pe{R}\widetilde{\pe{T}} \pc{x} \pe{T}\widetilde{\pe{R}}\widetilde{\pe{T}} 
+\end{equation}
+donde $\pe{T}\widetilde{\pe{R}}\widetilde{\pe{T}} =
+\widetilde{\pe{R}_{\pc{L}}}$. Usando  la forma exponencial del translador y
+rotor nos queda\footnote{En el paso 4 usamos la propiedad
+$\mathbf{g}exp(\xi)\widetilde{\mathbf{g}}=exp(\mathbf{g}\xi\widetilde{\mathbf{g}})$
+para $\mathbf{g}\widetilde{\mathbf{g}}=1$.}
+\begin{eqnarray}
+\pe{R}_{\pc{L}} &=& \pe{T}\pe{R}\widetilde{\pe{T}} \nonumber \\
+&=&exp\left( \frac{\esub{}\pe{t}}{2} \right)
+exp\left( -\frac{\theta}{2}\pc{l} \right)
+exp\left( -\frac{\esub{}\pe{t}}{2} \right) \nonumber \\
+&=&\left(1 + \frac{\esub{}\pe{t}}{2} \right)
+exp\left( -\frac{\theta}{2}\pc{l} \right)
+\left(1 - \frac{\esub{}\pe{t}}{2} \right) \nonumber \\
+&=&exp\left( \left(1 + \frac{\esub{}\pe{t}}{2} \right)
+\left( -\frac{\theta}{2}\pc{l} \right)
+\left(1 - \frac{\esub{}\pe{t}}{2} \right) \right) \nonumber \\
+&=&exp\left( -\frac{\theta}{2} ( \pc{l} + \esub{} (\pe{t} \cdot \pc{l}) )
+ \right) \label{eq:trt}
+\end{eqnarray}
+
+Esta es la formula correspondiente a la rotación general dada en
+\cite{cap2sommer00book}. La representación exponencial de los motores, rotores y
+transladores es usada para un manejo sencillo de ellos y sus derivaciones.
+
+Es interesante mencionar que la parte exponencial de $\pe{R}_{\pc{L}}$ consiste
+directamente en los componentes de la linea para rotar las entidades alrededor
+de ella. Retomando (\ref{eq:deflDual}) y usando una dirección unitaria
+$|\pe{r}|=1$ y como segundo punto la representación de la dirección $\pe{t}$
+de translación del origen a la linea, podemos representar la una linea como
+\begin{equation}
+\pc{L}^* = \esub{}(\pe{t} \wedge \pe{r}) + \pe{r}\ps{E}
+\end{equation}
+obteniendo su forma estandar de linea $\pc{L}$ nos queda
+\begin{eqnarray}
+\pc{L} &=& \esub{}(\pe{t} \wedge \pe{r})\ps{I_E} + \pe{r}\ps{I_E} \nonumber \\
+&=& \esub{}(\pe{t} \cdot \pc{l}) + \pc{l}
+\end{eqnarray}
+
+Asi dada una linea en álgebra conformal que tenga magnitud unitaria, y 
+usando su forma estandar $\pc{L}$, se puede hacer que cualquier entidad
+gire alrededor de ella, usando esta linea como eje de rotación. Esta expreción
+se puede representar como
+\begin{equation}
+\pe{R}_{\pc{L}} = exp\left( -\frac{\theta}{2}\pc{L} \right)
+\end{equation}
+
+Los movimientos en tornillo pueden ser representados por movimientos rigidos. Un
+\emph{movimiento de tornillo} es aquel que para cada movimiento rigido de
+cuerpos puede ser realizado por una rotación en un eje combinado con la
+translación paralela en ese eje (ver fig. \ref{fig:M_TR_L}). Para modelar el
+movimiento de tornillo, la entidad tiene que transladarse durante una rotación
+general respecto al eje de rotación.
+
+\begin{figure}[ht]
+	{\centering \includegraphics{imgs/imagen.eps} \par}
+	\caption{Visualización de un movimiento en tornillo a lo largo de
+ 	\emph{\pc{L}} } \label{fig:M_TR_L}
+\end{figure}
+
+El motor resultante puede ser calculado utiliznado (\ref{eq:defMotor}) con
+(\ref{eq:trt})
+de la siguiente manera
+\begin{eqnarray}
+\pe{M} = \pe{T}_{d\pe{r}}\pe{R}_{\pc{L}} &=& \pe{T}_{d\pe{r}}\pe{T}\pe{R}\widetilde{\pe{T}} \nonumber \\
+&=&exp\left( \frac{\esub{}d\pe{r}}{2} \right)
+exp\left( -\frac{\theta}{2} ( \pc{l} + \esub{} (\pe{t} \cdot \pc{l}) )
+ \right) \nonumber \\
+&=&exp\left( \frac{\esub{}d\pe{r}}{2} 
+ -\frac{\theta}{2} ( \pc{l} + \esub{} (\pe{t} \cdot \pc{l}) ) \right) \nonumber \\
+&=&exp\left( -\frac{\theta}{2} \left(
+\pc{l} + \esub{} \underbrace{(\pe{t}\cdot\pc{l}-
+\frac{d}{\theta}\pe{r})}_{\pe{m}} \right) \right) \nonumber \\
+&=&exp\left( -\frac{\theta}{2} (\pc{l} + \esub{}\pe{m})  \right)
+\end{eqnarray}
+El bivector en la parte exponencial, $ -\frac{\theta}{2}(\pc{l} +
+\esub{}\pe{m})$ es la reprecentación de un tornillo. Si $\pe{m}$ es cero, el
+motor $\pe{M}$ actua como un rotor y si $\pc{l}$ es cero, el motor actua como un
+translador. Para $\pe{m} \perp \pc{l}^*$, el motor actua como una rotación
+general y para $\pe{m} \perp \hspace{-11pt}/\hspace{6pt} \pc{l}^*$, el motor
+actua como un movimiento de tornillo.
 
 \section{Propiedades de algunas entidades en Conformal}
 
 A continuación se presentan algunas de las propiedades de las entidades antes
-vistas. 
-
-\begin{table}[t]
-\begin{tabular}{|l|l@{ }c|l@{ }c|}
-\hline
-Entidad & Representación & Grado & Representación Dual & Grado \\
-\hline
-Esfera & $\pc{s}=\pe{p}+\frac{1}{2}(\pe{p}^2 - \rho^{2})\esub{} + \esub{0} $ &
-1 & $\pc{s}^* = \pc{a} \wedge \pc{b} \wedge \pc{c} \wedge \pc{d}$ & 4 \\
-
-Punto & $\pc{x}=\pe{x}+\frac{1}{2}\pe{x}^{2}\esub{} + \esub{0}$ &
-1 & $\pc{x}^* = (-\ps{E}\pe{x} - \frac{1}{2}\pe{x}^2\esub{} + \esub{0})\ps{I_{E}} $ & 4 \\
-
-Plano & $ \pc{P} = \pe{N}\ps{I_E} - d\esub{}$ & 
-1 & $\pc{P}^* = \esub{} \wedge \pc{a} \wedge \pc{b} \wedge \pc{c}$ & 4 \\
-& \hspace{1cm}$ \pe{N} = (\pe{a} - \pe{b}) \wedge (\pe{a} - \pe{c}) $ & & &\\
-& \hspace{1cm}$ d = (\pe{a} \wedge \pe{b} \wedge \pe{c})\ps{I_E}$ & & & \\ 
-
-Linea & $\pc{L} =\pc{P_1} \wedge \pc{P_2}$ &
-2 & $\pc{L}^* = \esub{} \wedge \pc{a} \wedge \pc{b} $ & 3 \\
-&  \hspace{12pt}$ = \pe{r}\ps{I_E} + \esub{}\pe{M}\ps{I_E} $ & & & \\ 
-&  \hspace{1cm}$ \pe{r} = \pe{a} - \pe{b} $ & & & \\ 
-&  \hspace{1cm}$ \pe{M} = \pe{a} \wedge \pe{b} $ & & & \\ 
-
-Circulo & $ \pc{z} = \pc{s_1} \wedge \pc{s_1}$ &
-2 & $\pc{z}^* = \pc{a} \wedge \pc{b} \wedge \pc{c}$ & 3 \\
-&  \hspace{1cm}$ \pc{P_z}= \pc{z} \cdot \esub{}, \pc{L_z}^* = \pc{z} \wedge \esub{} $  & & & \\ 
-&  \hspace{1cm}$ \pc{p_z}= \pc{P_z} \vee \pc{L_z}, \rho = \frac{\pc{z}^2}{(\esub{} \wedge \pc{z})^2} $  & & & \\ 
-
-Par de Puntos & $ \pc{PP} = \pc{s_1} \wedge \pc{s_2} \wedge \pc{s_3} $ &
-3 & $ \pc{PP}^* = \pc{a} \wedge \pc{b}, \pc{X}^* = \esub{} \wedge \pc{x}$ & 2 \\
-\hline
-\end{tabular}
-\caption{Representación de las entidades y sus duales en Conformal}
-\end{table}
+vistas, las cuales se utilizarán en capitulos posteriores.
 
 \subsection{Propiedades del punto}
 
-Normalización del punto
+Gracias a que en $\mathcal{G}_{4,1}$ y mas espeficiamente en el álgebra
+geometrica conformal usamos coordenada homogenias, podemos tener
+representaciones unicas de los puntos o hasta un factor escalar. Para quitar ese
+factor escalar normalizamos estos  puntos de la manera siguiente
 
 \begin{equation} \label{eq:pNorm}
 \pc{x} =  \frac{\pc{x}}{-\esub{} \cdot \pc{x}}
 \end{equation}
 
-La representación proyectiva para el punto de (\ref{eq:xConfDef}) es
+La representación proyectiva para el punto de la forma (\ref{eq:xConfDef}) es
 \begin{equation} \label{eq:xConfProyDef}
 \esub{} \wedge \pc{x} =  \frac{\esub{} \wedge \pc{x}}{-\esub{} \cdot \pc{x}} =
 \esub{}\pe{x} + \esub{} \wedge \esub{0}
@@ -866,9 +1032,15 @@ La representación proyectiva para el punto de (\ref{eq:xConfDef}) es
 Notemos que $\esub{} \wedge \pe{x} = \esub{}\pe{x} = -\pe{x}\esub{}$ porque
 $\esub{} \cdot \pe{x}=0$. Utilizando (\ref{eq:EProp}) tenemos
 \begin{equation} \label{eq:xConfProyDef2}
-(\esub{} \wedge \pc{x})\ps{E} =  1 + \pe{x}
+(\esub{} \wedge \pc{x})\ps{E} =  1 + \esub{}\pe{x}
 \end{equation}
 esta es la representación de un punto en el modelo afino.
+
+Utilizando (\ref{eq:defPea2}) sobre un punto $\pc{x} \in \mathcal{G}_{4,1}$
+normalizado, podemos recuperar el punto $\pe{x}$
+\begin{equation} 
+P_{\ps{E}}^{\perp}(\pc{x}) = \pe{x} \in \mathcal{G}_3
+\end{equation}
 
 \subsection{Propiedades de la esferesfera}
 
@@ -880,21 +1052,34 @@ tangentes o parallelos, o no se intersectan si y solo si $(\pc{s_1} \wedge
 Examinemos el caso en el que $\pc{s_1}^*$, $\pc{s_2}^*$ son ambas esferas que es
 el caso que usaremos posteriormente.
 \begin{itemize}
-\item \emph{si ellas se intersectan}, la intersección $(\pc{s_1} \wedge
+\item \emph{si se intersectan}, la intersección $(\pc{s_1} \wedge
   \pc{s_2})^*$ es una esfera, como \\ $\esub{} \wedge (\pc{s_1} \wedge
-  \pc{s_2})^* \neq 0$. El centro y radio de la intersección son el mismo con 
-
-
+  \pc{s_2})^* \neq 0$. El centro y radio de la intersección son el mismo con
+  ellos de la esfera $(P_{\pc{s_1} \wedge \pc{s_2}}(\esub{}))^*$. La
+  intersección llase en un hiperplano $(\esub{} \cdot (\pc{s_1}
+  \wedge \pc{s_2}))^*$.
+\item \emph{si son tangentes}, el punto de tangencia es proporcional al vector
+  nulo \\ $P_{\pc{s_2}}^\perp = (\pc{s_2} \wedge \pc{s_1})\pc{s_1}^{-1}$.
+\item \emph{si no se intersectan}, hay dos puntos $\pe{a}, \pe{b} \in
+  \mathbb{R}^n$, llamados \emph{puntos Poncelet}. los cuales son inversos del
+  otro con respecto a las dos esferas $\pc{s_1}^*$ y $\pc{s_2}^*$.
 \end{itemize}
+\begin{flushright} $\Box$ \end{flushright} 
 
-al igual que el punto (\ref{eq:pNorm}) nomaliza
-\begin{equation} \label{eq:pNorm}
+Al igual que el punto (\ref{eq:pNorm}) la esfera puede estar hasta un factor
+escalar, para nomalizar la esfera empleamos
+\begin{equation} \label{eq:pNorm2}
 \pc{s} =  \frac{\pc{s}}{-\esub{} \cdot \pc{s}}
 \end{equation}
 
-Para obtener el centro $\pe{p} \in \mathbb{R}^n$ aplicamos 
+Para obtener el centro $\pe{p} \in \mathbb{R}^n$ de una esfera ya normalizada
+aplicamos (\ref{eq:defPea2}) a $\pc{s}$
 \begin{equation} \label{eq:scentro}
 \pe{p} =  (\pc{s} \wedge \ps{E})\ps{E}
+\end{equation}
+y para recuperar $\pc{p} \in \mathcal{G}_{4,1}$
+\begin{equation} \label{eq:scentro}
+\pc{p} =  \pc{s} + \frac{1}{2}\pc{s}^2\esub{}
 \end{equation}
 
 \subsection{Propiedades de las lineas}
@@ -912,7 +1097,7 @@ El cuadrado de una linea (\ref{eq:deflDual}) esta dado por
 el cual es igual a la distancia Euclidiana al cuadrado del segmento que se
 forman entre los puntos $\pe{a}$ y $\pe{b}$.
 
-Una linea se pude normalizar de la siguiente manera
+Una linea se puede normalizar de la siguiente manera
 \begin{equation} \label{eq:lineNormalizada}
 \pc{L}^* =  \frac{\pc{L}^*}{\sqrt{\pc{L}^* \cdot \pc{L}^*}}
 \end{equation}
@@ -930,7 +1115,7 @@ en donde $\pe{r}, \pe{m} \in \mathbb{R}^3$.
 Para encontrar el punto $\pe{p} \in \mathbb{R}^3$
 que corresponde al punto mas cercano al origen que pertenece a la linea, se
 aplican las formulas (\ref{eq:linePropDir}) y (\ref{eq:linePropMom})
-normalizando previamente la linea con (\ref{eq:lineNormalizada})
+norma\-lizando previamente la linea con (\ref{eq:lineNormalizada})
 \begin{equation} \label{eq:linePropPun}
 \pe{p} =  -\pe{r} \cdot \pe{M}
 \end{equation}
@@ -970,10 +1155,137 @@ donde
 -\pc{p_1} \cdot \pc{p_2} + \pc{p_1} \wedge \pc{p_2}
 \label{eq:PPminus}
 \end{eqnarray}
-y $\pc{PP}^{*} \cdot \esub{} = \pc{P} $ es el plano tangente ubicado entre
-el par de puntos a una distancia equidistante de cada punto.
+y $\pc{PP}^{*} \cdot \esub{} = \pc{P} $ es el plano tangente a la linea que
+forman estos dos punto ubicado entre
+el par de puntos a una distancia equidistante de cada punto. El 
+punto $\pc{p_1}$ se
+recupera teniendo como numerador a (\ref{eq:PPplus}) y $\pc{p_2}$ teniendo como
+numerador a (\ref{eq:PPminus}).
+
+\subsection{Propiedades de los rotores}
+
+Dado un rotor $\mathbf{R} \in \mathcal{G}_{4,1}^+$ podemos extraer 
+el ángulo de rotación $\theta$ hasta una diferencia de signo y su eje de
+rotación $\pc{l}$ de la siguiente manera
+\begin{equation} \label{eq:cosR}
+c = \cos\left(\frac{\theta}{2}\right) = \frac{\pe{R}+\widetilde{\pe{R}}}{2}
+\end{equation}
+despejando $\theta$ de (\ref{eq:cosR})
+\begin{equation} \label{eq:cosRtheta}
+\theta = 2\cos^{-1}(c)
+\end{equation}
+para obetener el eje de rotación, se substrae la parte escalar del rotor, al
+hacer esto nos queda solo la parte bivector, aqui al rotor lo tratamos como si
+fuera una linea en conformal 
+\begin{equation} \label{eq:l_R_c}
+\pc{L} = \pe{R} - c = \frac{\pe{R} - \widetilde{\pe{R}}}{2}
+\end{equation}
+y lo normalizamos sacando su dual $\pc{L}^*$ y utilizando
+(\ref{eq:lineNormalizada}). Así obtenemos el eje de rotación unitario, en su
+forma dual. Por ultimo regresamos la linea a su forma estandar.
+
+Notese que si $\pe{R}=\pe{R}_{\pc{L}}=\pe{T}\pe{R}\widetilde{\pe{T}}$ es una
+rotación general, los caso (\ref{eq:cosR}) y (\ref{eq:l_R_c}) son validos, ya
+que la unica diferencia es el bivector $\esub{}(\pe{t} \cdot \pc{l})$ que
+representa el momento de la linea.
+
+Para obtener el rotor que tenga su eje que pase por el origen (sin momento)
+de un rotor que tenga la forma de (\ref{eq:trt}) aplicamos (\ref{eq:defPea2})
+\begin{equation} \label{eq:R_l_R}
+\pe{R}=(\pe{R}_{\pc{L}} \wedge \ps{E})\ps{E}
+\end{equation}
+
+Ya sea que un rotor este en el origen o no lo este, una de las propiedades que
+concerva es que su magnitud sea unitaria, esto es que $\pe{R}\widetilde{\pe{R}}
+=1$, veamos el caso para $\pe{R}=\pe{R}_{\pc{L}}$
+\begin{eqnarray}
+\pe{R}_{\pc{L}}\widetilde{\pe{R}_{\pc{L}}} &=&
+\pe{T}\pe{R}\widetilde{\pe{T}} \pe{T}\widetilde{\pe{R}}\widetilde{\pe{T}}
+\nonumber \\
+&=& \pe{T}\pe{R}(1)\widetilde{\pe{R}}\widetilde{\pe{T}} \nonumber \\
+&=& \pe{T}(1)\widetilde{\pe{T}} \nonumber \\
+&=& 1
+\end{eqnarray}
 
 \subsection{Propiedades de los motores}
+
+Dado un motor $\mathbf{M} \in \mathcal{G}_{4,1}^+$ de la forma
+(\ref{eq:defMotor}) podemos extraer su vector de translado y por consecuencia su
+parte translador, y su parte de rotación en el origen.
+
+De (\ref{eq:defMotor}) podemos observar que 
+\begin{eqnarray} \label{eq:defMotor2}
+\pe{M} &=& \pe{T}\pe{R}  \nonumber \\
+&=& ( 1 + \frac{1}{2}\esub{}\pe{t} ) \pe{R} \nonumber \\
+&=& \pe{R} + \frac{1}{2}\esub{}\pe{t}\pe{R} 
+\end{eqnarray}
+Al igual que en (\ref{eq:R_l_R}) aplicamos (\ref{eq:defPea2}) al motor 
+(\ref{eq:defMotor2})
+\begin{equation} \label{eq:M_l_R}
+\pe{R}=(\pe{M} \wedge \ps{E})\ps{E}
+\end{equation}
+y extraemos la parte de rotación, la cual tiene su eje de rotación pasando por
+el origen (una linea sin momento).
+
+Vemos que el segundo sumando de (\ref{eq:defMotor2}) es un rotor multiplicado
+por $\frac{1}{2}\esub{}\pe{t}$, entonces hacieno un poco de álgebra podemos
+obtener
+\begin{equation} \label{eq:defRprim}
+\pe{R}'=(\esub{-} \cdot \pe{M})\ps{I_E}
+\end{equation}
+el cual tiene una caracteristica especial. Si tomamos las entradas del rotor
+resultante de (\ref{eq:M_l_R}) y las asignamos a un vector $\pe{v_1}$ y haciendo
+lo mismo para (\ref{eq:defRprim}) en $\pe{v_2}$, vemos que $\pe{v_1} \perp
+ \pe{v_2}$, ya que  $\pe{v_1} \cdot \pe{v_2} = 0$.
+
+Teniendo los rotores (\ref{eq:M_l_R}) y (\ref{eq:defRprim}) podemos expresar 
+(\ref{eq:defMotor2}) como
+\begin{equation} \label{eq:defMotor3}
+\pe{M}=\pe{R} + \esub{}\pe{R}'\ps{I_E}
+\end{equation}
+
+Finalmente, el vector de translación $\pe{t}$ puede ser recuperado igualando 
+(\ref{eq:defMotor2}) con (\ref{eq:defMotor3}) de donde se sigue que
+\begin{eqnarray} \label{eq:deftTrans}
+\pe{R} + \frac{1}{2}\esub{}\pe{t}\pe{R} &=& \pe{R} + \esub{}\pe{R}'\ps{I_E} 
+\nonumber \\
+\frac{1}{2}\esub{}\pe{t}\pe{R} &=& \esub{}\pe{R}'\ps{I_E} \nonumber \\
+\frac{1}{2}\esub{}\pe{t}\pe{R}\widetilde{\pe{R}} &=&
+\esub{}\pe{R}'\ps{I_E}\widetilde{\pe{R}} \nonumber \\
+\esub{}\pe{t} &=& 2\esub{}\pe{R}'\ps{I_E}\widetilde{\pe{R}} \nonumber \\
+-\esub{0} \cdot \esub{}\pe{t} &=& -\esub{0} \cdot 2\esub{}\pe{R}'\ps{I_E}\widetilde{\pe{R}} \nonumber \\
+\pe{t} &=& 2\pe{R}'\ps{I_E}\widetilde{\pe{R}}
+\end{eqnarray}
+Una vez obtenido el vector de tranlación, podemos crear el
+translador $\pe{T}$ con (\ref{eq:defTrans}). Así podemos calcular el motor
+utilizando (\ref{eq:M_l_R}) y (\ref{eq:deftTrans}) quedando de la siguiente
+manera $\pe{M} = (1 + \frac{1}{2}\esub{}\pe{t})\pe{R}$.
+
+Notese que estos casos son validos para un rotor que tenga su eje de rotación en
+el origen. En el caso de que $\pe{R}=\pe{R}_{\pc{L}}=\pe{T}\pe{R}\widetilde{\pe{T}}$
+el rotor (\ref{eq:M_l_R}) devolvera el rotor que tenga el mismo eje 
+pero este estara en el origen, y conservara su ángulo de rotación $\theta$, y 
+(\ref{eq:deftTrans}) devolvera un vector de traslación diferente al del
+translador original devido a que se empleo un rotor en el origen en vez de un
+rotor transladado fuera del origen. El motor
+resultante conservara el mismo comportamiento, esto es, sea
+$\mathbf{M} \in \mathcal{G}_{4,1}^+$ y que tenga la forma
+$\pe{M} = \pe{T_1}\pe{R}_{\pc{L}}=\pe{T_1}\pe{T_2}\pe{R}\widetilde{\pe{T_2}}$
+podemos encontrar $\pe{M_2} = \pe{T_3}\pe{R_2}$ utilizando (\ref{eq:M_l_R}) y
+(\ref{eq:deftTrans}) donde $\pe{M}=\pe{M_2}$.
+
+Dado que $\mathbf{M} \in \mathcal{G}_{4,1}^+$ y es el resultado del producto
+geometrico de multivectores invertibles ($\pe{R}\widetilde{\pe{R}}=1$ y 
+$\pe{T}\widetilde{\pe{T}}=1$), $\pe{M}$ es considerado un versor, con la
+siguiente propiedad $\pe{M}\widetilde{\pe{M}}=1$ ya que 
+\begin{eqnarray}
+\pe{M}\widetilde{\pe{M}}&=&\pe{T}\pe{R}\widetilde{\pe{R}}\widetilde{\pe{T}}
+\nonumber \\
+&=&\pe{T}(1)\widetilde{\pe{T}} \nonumber \\
+&=& 1
+\end{eqnarray}
+y como versor pertenece al grupo de versores y como tambien tiene magnitud
+unitaria pertenese al grupo pin de versores.
 
 %\begin{equation} \label{}
 %\end{equation}

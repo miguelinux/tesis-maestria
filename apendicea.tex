@@ -1,1 +1,227 @@
-\chapter{Bases Matemáticas}
+\chapter{Modelo Matemático de Visión Computacional}
+
+En este capítulo explicaremos el modelo matemático comunmente usado en 
+visión computacional. La \emph{Geometría Proyectiva} es el modelo mas
+ampliamente usado en este ambito. Este modelo matemático esta basado en el
+calculo vectorial, álgebra de matrices y tensores. El lector pude referice a
+\cite{zissermanbook} para mayor información acerca de este tema.
+
+\section{Modelo de una cámara}
+
+La manera mas común de modelar las proyecciones perspectivas en un plano de una
+imagen es usando el modelo de \emph{la cámara pinhole} (vea fig.
+\ref{fig:camPinhole}). En el cual tenemos un \emph{centro de la camara} ($C$) o
+centro
+de proyección, también conocido como \emph{centro optico}, un plano de la imagen
+o \emph{plano focal} ($z = f$), un rayo o linea perpendicular al plano de la
+imagen llamado \emph{eje principal} o rayo principal de la cámara y un punto $p$
+llamado \emph{punto principal} el cual es la intercección del
+plano de la imagen y el eje principal.
+
+\begin{figure}[ht]
+	{\centering \includegraphics{imgs/imagen.eps} \par}
+	\caption{Modelo de la cámara pinhole} \label{fig:camPinhole}
+\end{figure}
+
+Apartir de este modelo se van agregando caracteristicas
+especiales de las camaras, como la posibilidad de tener pixeles no cuadrados
+(como en el caso de las \emph{cámaras CCD}) y que estos tengan inclinación.
+Con estas caracteristicas el modelo que representa a la cámara es una matriz de
+proyección de 3 x 4, la cual podemos representar como
+\begin{equation} \label{eq:defP}
+P =KR\left[ \begin{array}{ccc}
+	I & | & -\tilde{C}
+\end{array}\right]
+\end{equation}
+donde $K$ es llamada la \emph{matriz de calibración de la cámara}, 
+$R$ es una matriz de rotación de 3 x 3 que representa la orientación del marco
+del sistema de coordenadas de la cámara,
+$I$ es la matriz identidad de 3 x 3, y
+$\tilde{C}$ es un vector columna que representa las coordenadas del centro de
+la camara en el marco de sistema de coordenadas del mundo.
+
+La matriz $K$ tiene la forma
+\begin{equation} \label{eq:defK}
+K = \left[ \begin{array}{ccc}
+	\alpha_x & s & x_0 \\
+	0 & \alpha_y & y_0 \\
+	0 & 0 & 1
+\end{array}\right]
+\end{equation}
+donde
+\begin{itemize}
+\item $\alpha_x = fm_x$  y  $\alpha_y = fm_y$ representan el factor escalar en
+las coordenadas $x$ y $y$ de la distancia focal de la camara en terminos de las
+dimenciones de los pixeles $m_x$ y $m_y$ en las direcciones $x$ y $y$
+respectivamente.
+\item $s$ es el parametro de inclinación\footnote{Para una
+campara CCD $s = 0$ generalmente, si $s \neq 0$ los ejes $x$ y $y$ de la camara
+no son perpendiculares (este caso es poco común).}.
+\item $x_0 = m_{x}p_x$ y $y_0 =
+m_{y}p_y$ son las coordenadas del punto principal en el plano de la imagen en
+terminos de las dimenciones de los pixeles.
+\end{itemize}
+
+Desarrollando (\ref{eq:defP}), $P$ pude ser representada como
+\begin{equation} \label{eq:defP2}
+P =K\left[ \begin{array}{ccc}
+	R & | & \pe{t}
+\end{array}\right]
+\end{equation}
+donde $\pe{t}=-R\tilde{C}$.
+
+\subsection{Proyección de Puntos}
+
+In geometría proyectiva, todos los \emph{n}D puntos son representados por un
+vector columna de \emph{(n+1)}D entradas usando las \emph{coordenadas
+homogeneas}. Así, la forma general de un punto $\pe{X}$ en 3D es
+\begin{equation} \label{eq:refPun3DProy}
+\pe{X}= \left[
+	\begin{array}{c}
+	X \\ Y \\ Z \\ W
+	\end{array}
+\right]
+\end{equation}
+$\pe{X}$ representa el punto Euclidiano $(X/W, Y/W, Z/W)$. bajo el modelo de la
+cámara pinhole la proyección de un punto 3D homogeneo se escribe como
+\begin{eqnarray}
+\lambda\pe{x} &=& P\pe{X} \label{eq:ax_PX} \\
+&=& \left[ \begin{array}{cccc}
+	p_{11} & p_{12} & p_{13} & p_{14} \\
+	p_{21} & p_{22} & p_{23} & p_{24} \\
+	p_{31} & p_{32} & p_{33} & p_{34} \end{array}
+    \right] \pe{X} \nonumber \\
+&=& \left[ \begin{array}{c}
+	\pe{p}^{T}_{1} \\ \pe{p}^{T}_{2} \\ \pe{p}^{T}_{3} \end{array}
+    \right] \pe{X} \nonumber 
+\end{eqnarray}
+Donde $\pe{x}$ es un vector de 3 entradas que representa un punto en 2D en
+coordenadas proyectiva. $\lambda$ es un factor escalar arbitrario diferente de
+cero que es conocido como la profundidad proyectiva. Notese que las filas
+$\pe{p}^{T}_{i}$ de $P$ puden ser vista como la intersección de los planos
+opticos (vea fig. \ref{fig:camPlanoOpt}).
+\begin{figure}[ht]
+	{\centering \includegraphics{imgs/imagen.eps} \par}
+	\caption{Los planos opticos $\pe{p}^{T}_{i}$ en la cámara con
+	centro en \textbf{C}} \label{fig:camPlanoOpt}
+\end{figure}
+
+El conjunto de todos los puntos $\pe{X}$ homogeneos en 3D es llamado \emph{El
+espacio proyectivo de 3D} $\mathbb{P}^3$. En este conjunto el punto nullo
+\textbf{0} $= [0,0,0,0]^T$ es excluido. Similarmente, el conjunto de todos los
+puntos $\pe{x}$ homogeneos en 2D es llamado \emph{El espacio proyectivo de 2D}
+$\mathbb{P}^2$.
+
+\section{Geometría Proyectiva de 2 Vistas}
+
+Hasta ahora hemos visto la ecuación basica para la proyección de un punto en el
+plano de la imagen. Para la reconstrucción de esté, la geometria proyectiva del
+esenario debe de ser estimada primero. Esta geometría puede ser expresada por el
+ensor bifocal. Describiremos ahora los algoritmos que se implementan para el
+calculo de este tensor, y con este reconstruir nuestro esenario.
+
+\subsection{El tensor bifocal}
+
+La geometría proyectiva definida para dos vistas, se puede describir por un
+Tensor Bifocal, también llamado \emph{La Matriz Fundamental}, (vease fig.
+\ref{fig:triangF}). Esta matriz esta definida por la ecuación
+\begin{equation} \label{eq:defMatFun}
+\pe{x}'^{T}F\pe{x} = 0
+\end{equation}
+donde $\pe{x}$ y $\pe{x}'$ son los puntos correspondientes de la primera y
+segunda vista respectivamente. La matriz F de $3 x 3$ tiene rango dos con
+7 grados de liertad (degrees of fredom, (dof)), y puede ser calculada con 8
+(o mas) correspondencias de puntos. Si $\pe{x}=[x,y,1]^T$ y
+$\pe{x}'=[x',y',1]^T$, entonces (\ref{eq:defMatFun}) pude ser reescrita como
+\begin{equation} \label{eq:defMatFun2}
+x'xf_{11}+x'yf_{12}+x'f_{13}+y'xf_{21}+y'yf_{22}+
+y'f_{23}+xf_{31}+yf_{32}+f_{33}=0
+\end{equation}
+Las entradas de F se puden reagrupar en un vector columna \textbf{f} tal que la
+ecución (\ref{eq:defMatFun2}) se puede reescribir como
+\begin{equation} \label{eq:defMatFun3}
+\left[ \begin{array}{ccccccccc}
+x'x&x'y&x'&y'x&y'y&y'&x&y&1
+\end{array}\right]\pe{f}=0
+\end{equation}
+De un conjunto de $n$ correspondencias de  puntos, podemos hacer un sistema de
+la forma
+\begin{equation} \label{eq:defMatFunSis}
+\left[ \begin{array}{ccccccccc}
+x'_{1}x_{1}&x'_{1}y_{1}&x'_{1}&y'_{1}x_{1}&y'_{1}y_{1}&y'_{1}&x_{1}&y_{1}&1 \\
+\vdots&\vdots&\vdots&\vdots&\vdots&\vdots&\vdots&\vdots &\vdots \\
+x'_{n}x_{n}&x'_{n}y_{n}&x'_{n}&y'_{n}x_{n}&y'_{n}y_{n}&y'_{n}&x_{n}&y_{n}&1 
+\end{array}\right]\pe{f}=Z\pe{f}=0
+\end{equation}
+Donde \textbf{f} pude ser resuelta tomando el vector nulo de $Z$.
+
+Una vez que la matriz F es conocida, las matrices de las cámaras pueden ser
+calculadas como
+\begin{eqnarray}
+P &=& [ I | 0 ] \label{eq:defPFI} \\
+P' &=& [ [e']_x F | e' ] \label{eq:defPFFe}
+\end{eqnarray}
+donde $e'=[e_1' \hspace{5pt} e_2' \hspace{5pt} e_3']^T$ es el vector nulo de
+$F^T$, ($F^Te'=0$) y
+\begin{equation} \label{eq:defescew}
+[e']_x= \left[ \begin{array}{rrr}
+0 & -e_3' & e_2' \\
+e_3' & 0 & -e_1' \\
+-e_2' & e_1' & 0
+\end{array}\right]
+\end{equation}
+La formula general para calculular $P'$ es
+\begin{equation} 
+P' = [ [e']_x F + e'v^T | \lambda e' ] \label{eq:defPFFe2}
+\end{equation}
+donde $v = [v_1 \hspace{5pt} v_2 \hspace{5pt} v_3]^T$ es cualquier vector y
+$\lambda$ es un escalar no cero.
+
+\begin{figure}[ht]
+	{\centering \includegraphics{imgs/imagen.eps} \par}
+	\caption{La Matriz Fundamental F y Triangulación. Los puntos de las
+	imagenes $\pe{x}$ y $\pe{x}'$ retropoyectados en rayos. Si la
+	restricción epipolar $\pe{x}'F\pe{x}=0$ se satisface, entonces estos dos
+	rayos viven en un plano, y se intersectan en un punto $\pe{X}$ en 3D.}
+\label{fig:triangF}
+\end{figure}
+
+\section{Triangulación}
+
+Dada las matrices de las cámaras $P$ y $P'$, sean $\pe{x}$ y $\pe{x}'$ dos
+puntos en las dos imagenes que satisfacen (\ref{eq:defMatFun}). Estos puntos se
+pueden retroproyectar en una lina o un rayo e interceptarlos para localizar esté
+punto en 3D.
+
+El rayo retroproyectado desde $\pe{x}$ por $P$ es obtenido resolviendo $P\pe{X}=
+\pe{x}$. La familia parametrica de la solución para calcular este rayo esta dadá
+de la forma 
+\begin{equation} 
+\pe{X}(\lambda)=P^+\pe{x}+\lambda \pe{C}
+\end{equation}
+donde $P^+$ es la pseudo-inversa\footnote{La pseudo-inversa se pude definir como
+$P^+ = P^T(PP^T)^{-1}$, la cual $PP^+=I$} de $P$, y $\pe{C}$ es un vector nulo,
+llamado el centro de la cámara, definida por $P\pe{C}=0$. El rayo es
+parametrizado por un escalar $\lambda$. Un punto $P^+\pe{x}$ vive en el rayo
+porque este es proyectado hacia $\pe{x}$, ya que $P(P^+\pe{x})=I\pe{x}=\pe{x}$.
+
+Una vez que se tienen los dos rayo correspondientes a $\pe{x}$ y $\pe{x}'$,
+estos se intersectan en un punto ya que vivien en el mismo plano epipolar. Este
+punto $\pe{X}$ se proyecta por estas dos camaras hacia los puntos $\pe{x}$ y
+$\pe{x}'$ en las dos imagenes (ver la fig \ref{fig:triangF}).
+
+Pero en la practica estos casos ideales pocas veces se precentan debido al ruido
+en las imagenes y escalas de las mismas, por lo cual los rayos no
+son coplanares, y por consecuencia no se intersectan. La solución a este caso es
+encontrar un segmento de  linea donde su magnitud sea la distancia minima que
+hay entre estos dos rayos (ver la fig \ref{fig:triangF2}). Una vez encontrado
+este segmento de linea, se calcula
+su punto medio y este se tomma como el punto $\pe{X}$ en 3D que representa la
+retroproyección de los puntos $\pe{x}$ y $\pe{x}'$.
+
+\begin{figure}[ht]
+	{\centering \includegraphics{imgs/imagen.eps} \par}
+	\caption{Triangulación de un punto en la practica}
+\label{fig:triangF2}
+\end{figure}
+

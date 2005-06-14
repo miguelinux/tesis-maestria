@@ -284,7 +284,7 @@ mapa. La regla para la proyección estereografica tiene una clara descripción
 geometrica y es visualizada para el caso de 1D (ver fig.
 \ref{fig:estereografica1D}).
 \begin{figure}[ht]
-	{\centering \includegraphics{imgs/imagen.eps} \par}
+	{\centering \includegraphics{imgs/proy_estereo.eps} \par}
 	\caption{Proyección estereografia en 1-D} \label{fig:estereografica1D}
 \end{figure}
 
@@ -322,9 +322,10 @@ b\esub{+}$ es posible calcular
 de (\ref{eq:LinenG11des}) y (\ref{eq:CirenG11})
 \begin{eqnarray} 
 a & = & x(1-f(a))\label{eq:aG11des}\\
-a^2 & = & (1 + f(a))(1 - f(a)) \label{eq:a2G11des}
+a^2 & = 1 - f(a)^2  = & (1 + f(a))(1 - f(a)) \label{eq:a2G11des}
 \end{eqnarray}
-respectivamente. Esto nos lleva a
+respectivamente. Igualando el cuadrado
+de (\ref{eq:aG11des}) con (\ref{eq:a2G11des}) nos lleva a
 \begin{eqnarray} 
 x^2(1-f(a))^2 &=& (1 + f(a))(1 - f(a)) \nonumber \\
 x^2(1-f(a)) &=& (1 + f(a)) \nonumber \\
@@ -399,7 +400,7 @@ La base vectorial y lineas nulas de $\mathbb{R}^{1,1}$ son mostradas en la fig \
 \subsection{Definición del álgebra geométrica conformal}
 
 \begin{figure}[t]
-	{\centering \includegraphics{imgs/imagen.eps} \par}
+	{\centering \includegraphics[width=15cm]{imgs/Conformal_Locus_es.ps} \par}
 	\caption{Visualización del modelo homogeneo para la proyección
 estereografica para el caso de 1D. Todos los puntos estereograficos proyectados
 viven en el cono, que es el \emph{cono nulo} del espacio de Minkowski. También
@@ -770,7 +771,7 @@ translación (llamado translador) como
 donde $\pe{t}=2\delta\pe{n}$ y $||\pe{n}||=1$. La distancia de translación es dos
 veces la separación entre los hiperplanos.
 \begin{figure}[ht]
-	{\centering \includegraphics{imgs/imagen.eps} \par}
+	{\centering \includegraphics{imgs/translacion.eps} \par}
 	\caption{La translación como una reflexión sobre dos planos parelolos}
 \label{fig:defTranslation}
 \end{figure}
@@ -793,7 +794,7 @@ producto de dos reflexiones en cualquier punto es equivalente a una rotación
 sobre ese punto.
 
 \begin{figure}[ht]
-	{\centering \includegraphics{imgs/imagen.eps} \par}
+	{\centering \includegraphics{imgs/rotacion.eps} \par}
 	\caption{La rotación como una refleción sobre dos planos intersectandose}
 \label{fig:defRotacion}
 \end{figure}

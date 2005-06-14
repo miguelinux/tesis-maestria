@@ -164,7 +164,7 @@ Con la tranformada de Hough podemos tener representada una linea con solo dos
 entradas ($\rho,\theta$). Estos los podemos sacar con el punto mas cercano al
 origen que pertenesca a la linea.
 
-\subsubsection{Correspondencia de lineas}
+\subsection{Correspondencia entre lineas}
 
 Dos conjuntos de segemntos de lineas, uno extraido de la lectura del laser $L$,
 y otro del mapa global antes construido $G$, pueden ser facilmente
@@ -175,7 +175,22 @@ exacto.
 
 Para encotrar las correspondencias de los pares de segmento de linea, primero
 tranformamos los segmentos de linea de la lectura de laser actual en base a las
-coordenadas globales con el movimiento aproximado de el robot mobil. Despues,
+coordenadas globales con el movimiento aproximado de el robot mobil. Esto se
+hace mediante una matriz de rotación $R_{\theta_o}$ y un vector de
+tranlación $T_o=(t_{o_x},t_{o_y})^T$, los cuales representan el ángulo de
+rotación $\theta_o$ y la translación $t_{o_x}$ y $t_{o_y}$ en $x$ y $y$
+respectivamente, estos
+obtenidos por medio del odometro. Una vez obtenidos estos datos podemos calcular
+\begin{equation} \label{eq:rotTransPun2d}
+v_{i}'=R_{\theta_o}v_i + T_o
+\end{equation}
+donde $v_i$ es el punto original obtenido del laser y $v_{i}'$ es el punto
+transformado segun el movimiento aproximado del robot. Debido a que el cálculo
+de la transformación de todos los puntos obtenidos del laser toma mucho tiempo,
+nos enfocaremos a transformar con (\ref{eq:rotTransPun2d}) los puntos
+$(x_{i},y_{i})$ punto incial y $(x_{f},y_{f})$ punto final de cada linea
+$\pe{l}_k$ y con ellos obtener la nueva estructura del segmento de linea
+$\pe{l}_k'$ ya transformada.  Despues,
 una verificación de la asociación de los segmentos es realizada, un segmento
 actual contra todos los demas del mapa global, basada en los siguientes
 criterios:
@@ -184,10 +199,11 @@ Sea $M$ una matriz de proximidad de los segmentos, con dimenciones $|G| \times
 |L|$, en donde las entradas $m_{g,l}$ estan compuestas  por 
 \begin{displaymath}
 m_{g,l}=\sqrt{diffTheta(\theta_{G_g},\theta_{L_l})^2 +
-(\rho_{G_g} + \rho_{L_l})^2}\hspace{10pt}; g=1\dots|G|, l=1\dots|L|,
+(\rho_{G_g} - \rho_{L_l})^2}\hspace{10pt}; g=1\dots|G|, l=1\dots|L|,
 \end{displaymath}
 donde $(\theta_{G_g}, \rho_{G_g})$ y $(\theta_{L_l}, \rho_{L_l})$ representan
-los segmentos de linea de los conjuntos $G$ y $L$ respectivamente. La función 
+los segmentos de linea en el espacio de Hough
+de los conjuntos $G$ y $L$ respectivamente. La función 
 $diffTheta(\theta_{G_g},\theta_{L_l})$ la podemos definir como
 \begin{equation} \label{eq:diffTheta}
 diffTheta(\theta_{a},\theta_{b}) = 
@@ -212,45 +228,133 @@ positivo y el giro en contra tiene que ser negativo. Esto es si $\theta_a -
 positivo, o si $\theta_a < \theta_b$, $\theta_c$ tiene que ser negativo.
  Veamos un ejemplo de esto:
 
-Sea $\theta_a = \frac{19}{10}\pi$ y $\theta_b = \frac{2}{10}\pi$, y su
+Sea $\theta_a = \frac{199}{100}\pi$ y $\theta_b = \frac{2}{100}\pi$, y su
 diferencia
-$\theta_a - \theta_b = \frac{19}{10}\pi - \frac{2}{10}\pi = \frac{17}{10}\pi$.
+$\theta_a - \theta_b = \frac{199}{100}\pi - \frac{2}{100}\pi =
+\frac{197}{100}\pi$.
 Esta diferencia tiene que ser constante aun si le sumamos algún ángulo a esta
 diferencia. Si sumamos $\pi$ a $\theta_a$ y $\theta_b$, nos queda
 $\theta_{a+\pi} = \theta_a + \pi =
-\frac{19}{10}\pi + \pi = \frac{29}{10}\pi = \frac{9}{10}\pi$ y $\theta_{b+\pi} =
-\theta_b + \pi =\frac{2}{10}\pi + \pi = \frac{12}{10}\pi $, ahora hacemos la
+\frac{199}{100}\pi + \pi = \frac{299}{100}\pi = \frac{99}{10}\pi$ y
+$\theta_{b+\pi} =
+\theta_b + \pi =\frac{2}{100}\pi + \pi = \frac{102}{100}\pi $, ahora hacemos la
 diferencia $\theta_{a+\pi} - \theta_{b+\pi} =
-\frac{9}{10}\pi - \frac{12}{10}\pi = -\frac{3}{10}\pi$. Vemos que
-$\frac{17}{10}\pi + 2\pi{}k = -\frac{3}{10}\pi + 2\pi{}r$, para algún $k,r \in
-\mathbb{Z}$, pero para fines del calculo necesitamos
-estandarisar las mediadas y saber cual de estas medida vamos a utilizar. Si
+\frac{99}{100}\pi - \frac{102}{100}\pi = -\frac{3}{100}\pi$. Vemos que
+$\frac{197}{100}\pi + 2\pi{}k = -\frac{3}{100}\pi + 2\pi{}r$, para algún
+$k,r \in \mathbb{Z}$, pero para fines del cálculo necesitamos
+estandarisar las medidas y saber cual de estas medidas vamos a utilizar. Si
 aplicamos (\ref{eq:diffTheta}) a $\theta_a$ y $\theta_b$ nos queda
 \begin{displaymath}
-diffTheta(\theta_a,\theta_b)=-\frac{3}{10}\pi
+diffTheta(\theta_a,\theta_b)= diffTheta(\frac{199}{100}\pi,
+\frac{2}{100}\pi)=-\frac{3}{100}\pi
 \end{displaymath}
-donde $\theta_{\xi} = \frac{2}{10}\pi$. Dandonos un resultado estandar para
+donde $\theta_{\xi} = \frac{2}{100}\pi$. Dandonos un resultado estandar para
 cualquier diferencia de ángulos.
 
 \begin{figure}[ht]
 	{\centering \includegraphics{imgs/imagen.eps} \par}
-	\caption{Diferencia entre ángulos. (a) Una diferencia de $\theta_a -
-	\theta_b$ y $\theta_c - \theta_d$. (b) Una diferencia de ángulos cercano
-	al origen $\theta_m - \theta_n$.} \label{fig:diffTheta}
+	\caption{Diferencia entre ángulos. (a) Una diferencia de $\theta_c -
+	\theta_d$ y $\theta_e - \theta_f$. (b) Una diferencia de ángulos cercano
+	al origen $\theta_a - \theta_b$.} \label{fig:diffTheta}
 \end{figure}
 
-Sea $V_m$ el vector de correpondencias
+Una vez obtenida la matriz $M$, extraemos el valor mas pequeño por columna de
+cada fila,
+siendo este menor a una cantidad minima de distancia , y alojamos en $C_i$
+el valor de la
+columna donde se ubica dicho valor. Donde  $C$ es el vector
+de correpondencias y esta definido de la siguiente forma
+\begin{displaymath}
+C_i= \left\{ \begin{array}{ll}
+	\min\{M_{i,l}\} &\textnormal{si } \min\{M_{i,l}\} < \delta
+		\textnormal{ para } l=1\dots|L| \\
+	0 & \textnormal{otro caso}
+	\end{array}\right.
+\end{displaymath}
+donde $\delta$ es una cota minima de distancia para la correspondencia de
+lineas.  En el caso de que $C_i=C_j = \beta \neq 0$ para $i \neq j$,
+calculamos el minimo de la diferencia lineal de sus componente en el
+espacio de Hough con el segmento de linea local en conflicto, tomando en
+consideración primero los ángulos
+$\min\{|\theta_\beta - \theta_i|,|\theta_\beta - \theta_j| \}$, y 
+despues la distancia de Hesse $\min \{|\rho_\beta - \rho_i|,
+|\rho_\beta - \rho_j|\}$, asignando $\beta$ al de menor valor y al
+de mayor valor $0$, donde $\theta_\mu$ y $\rho_\mu$ son propiedades de la linea
+$\pe{l}_\mu \in G$ para $\mu = i,j$ y $\theta_\beta$ y $\rho_\beta$ son
+propiedades de la linea $\pe{l}_\beta \in L$.
+
+Al final el vector $C$ de correspondencias tiene una dimención
+igual a $G$ ($|C| = |G|$), en donde el valor de cada entrada de $C$
+representa las entradas correspondientes de lineas de $L$.
+Si la entrada $C_i = 0$
+entonces no tiene una correspondencia la linea $\pe{l}_i$, $i = 1 \dots |C|$. Si
+$C_i = k$ entonces la linea $\pe{l}_i \in G$ corresponde con la linea $\pe{l}_k
+\in L$.
 
 \subsection{Calculando la Localización Local}
 
 La localización local es realizada en base a la correspondencia de los pares de
-segmento de lineas. Si hay correspondencia en los segmentos de lineas, no todos
-son paralelos, con ello podemos calcular la posición actual. Como los
+segmento de lineas y la odomotria regestrada hasta el momento. Debido a que los
+datos obtenidos del odometro no son precisos es necesario hacer una
+rectificación o corrección de la posición actual del robot movil.
+Esto se hace por medio de
+\begin{eqnarray}
+\theta &=& \theta_o + \theta_{corr} \label {eq:theta_ok}\\
+T &= &T_o + T_{corr} \label {eq:T_ok}
+\end{eqnarray}
+donde $\theta$ es en ángulo ya corregido sumando $\theta_o$ obtenida del
+odometro y $\theta_{corr}$ obtenida del cálculo de localización local, y $T =
+(t_x, t_y)^T$ es el vector de posición actual por medio de la translación del
+robot movil en los ejes $x$ y $y$, donde $T_o = (t_{o_x}, t_{o_y})^T$ es el
+vector obtenido por el odometro y $T_{corr} = (t_{corr_x}, t_{corr_y})^T$ es el
+vector calculado por la localización local.
+
+\subsubsection{Cálculo de $\theta_{corr}$}
+
+Cuando hay correspondencia en los segmentos de lineas, no todos
+son pa\-ra\-lelos, con ello podemos calcular la posición actual. Como los
 dispositivos de laser que actualmente se usan tienen un amplio ángulo de
 medición, muchas de las veces se satisface esta condición.
 
+Suponiendo que hemos obtenido $n$ correspondencias de pares de segementos
+de linea, donde $\pe{l}_k \in G$ corresponde a $\pe{l}_{C_k} \in L$. 
+La rotación $\theta_{corr}$ es calculada por
+\begin{equation} \label{eq:theta_corr}
+\theta_{corr} = \frac{1}{n}\sum_{i=1}^n diffTheta(\theta_{G_i}, \theta_{L_i})
+\end{equation}
+una vez obtenida $\theta_{corr}$ podemos calcular de nuevo las
+correspondencias de las
+lineas y asi tener una mayor aproximación entre la correspondencia de ellas.
+Debido a que el ángulo suministrado en (\ref{eq:rotTransPun2d}) es impresiso,
+remplazamos este ángulo con (\ref{eq:theta_ok}) para futuros cálculos.
+
+\subsubsection{Cálculo de $T_{corr}$}
+
+Ya calculada (\ref{eq:theta_ok}) con (\ref{eq:theta_corr}), volvemos a calcular
+las correspondencias, asi aseguramos que las correspondencias sean correctas y
+habrá un número igual o mayor de correspondencias por la correción del ángulo.
+Una vez obtenidas estas $m$ correspondencias ($m \geq n$ correspondencias), para
+cada una de las lineas de las correspondencias obtenemos el punto mas cercano de
+una linea hacia la otra y sac
+
+\begin{equation} \label{eq:T_corr}
+\T_{corr} = \frac{1}{n}\sum_{i=1}^n diffTheta(\theta_{G_i}, \theta_{L_i})
+\end{equation}
+
+
 \subsection{Construcción de Mapas}
 
+Las medidas del odometro nos regresa una medida aproximada la cual puede tener
+errores. Para la correxión de errores y seguir utilizando estas medias lo que
+hacemos es 
+
+\subsubsection{Construcción del Mapa Local}
+
+Construcción del Mapa Local
+
+\subsubsection{Construcción del Mapa Global}
+
+Construcción del Mapa Global
 
 \section{Uso del Álgebra Conformal para la creación de Mapas}
 
